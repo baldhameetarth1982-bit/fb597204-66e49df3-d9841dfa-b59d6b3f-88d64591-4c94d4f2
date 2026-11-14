@@ -2,6 +2,7 @@
 
 Stage 3C/3D runtime verification paused by owner.
 
+- [x] Selected scan dependency finding: DOMPurify patched to 3.4.17, obsolete npm lockfile removed; two regression tests, browser attack reproduction and dependency rescan verified. Public plan catalog finding left visible; no database or permission changes.
 - [x] Role-aware shells: resident/guard never see society-admin sidebar (settings, legal, pricing pages)
 - [x] Resident/guard: no plans, pricing or subscription anywhere
 - [x] Dark mode persists on login/public pages

@@ -1,5 +1,6 @@
 # Architecture rules
 
+- Bun's text lockfile is the sole dependency lockfile; keep patched transitive packages in package.json overrides so installs and security scans resolve the same versions.
 - Shared visual foundations live in `src/styles.css` and existing design-system components; keeps all roles coherent.
 - Sora headings, Manrope body, loaded in the root document head; avoids CSS import failures.
 - Motion is brief, transform/opacity only, respects reduced motion.

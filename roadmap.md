@@ -69,3 +69,11 @@ Stage 3C/3D runtime verification paused by owner.
 - [x] Post-login choice: Create society / Join as resident / Join as guard (by code, admin approves)
 - [x] Guard shifts: admin sets weekdays + hours; guard panel blocked outside them by server time; SOS still works
 - [ ] Guard join + shift flow signed in end-to-end — blocked: needs a separate test guard account with its own phone
+
+## Owner attachment — Nov 28: four plans and app changes
+- [ ] Four-plan pricing, management add-on, accounting tiers and access matrix — awaiting plan approval; live database paused; Advanced device threshold basis awaiting owner answer.
+- [ ] Read-only bill details and on-demand downloads in every plan; Bill Studio in paid plans — awaiting plan approval.
+- [ ] Five-button role-aware navigation, white/light-blue theme, Profile settings and page/button map — awaiting plan approval.
+- [ ] SociyoHub marketplace categories, vendor registration and configurable commissions — awaiting plan approval; real fulfilment/payment terms must be configured, not invented.
+- [ ] QR self-service visitors, official invitation delivery, device eligibility and one-hour guard visibility — awaiting plan approval; messaging provider/device provisioning unavailable.
+- [ ] Paid resident privacy controls and Advanced/Premium admin display controls — awaiting plan approval; preserve mandatory security protections on Free.

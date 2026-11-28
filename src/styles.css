@@ -736,8 +736,12 @@ html[dir="rtl"] body {
   .bill-sheet, .bill-sheet * { visibility: visible !important; }
   .bill-sheet {
     display: block; position: absolute; inset: 0 auto auto 0; width: 100%;
-    color: #111827; background: #fff; font-size: 11pt; line-height: 1.4;
   }
+}
+/* Shared print/export rules preserve the existing approved paper layout. */
+.bill-sheet { color: #111827; background: #fff; font-size: 11pt; line-height: 1.4; }
+.bill-export-host { position: fixed; left: -10000px; top: 0; width: 182mm; pointer-events: none; }
+.bill-sheet-export { display: block; position: relative; width: 100%; }
   .bill-sheet h1 { font-size: 20pt; font-weight: 800; text-align: center; margin: 0; letter-spacing: 0.02em; }
   .bill-sheet h2 { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 14pt 0 4pt; color: #374151; }
   .bill-sheet-head { text-align: center; border-bottom: 1.5pt solid #111827; padding-bottom: 8pt; }
@@ -752,4 +756,3 @@ html[dir="rtl"] body {
   .bill-sheet-total { display: flex; justify-content: space-between; margin-top: 10pt; padding: 10pt 12pt; background: #111827; color: #fff; font-weight: 800; font-size: 13pt; }
   .bill-sheet-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 40pt; font-size: 8.5pt; color: #4b5563; }
   .bill-sheet-sign { border-top: 0.75pt solid #111827; padding-top: 4pt; min-width: 140pt; text-align: center; font-weight: 700; color: #111827; }
-}

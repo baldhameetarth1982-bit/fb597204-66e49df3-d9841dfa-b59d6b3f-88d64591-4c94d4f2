@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowLeft, Loader2, Receipt, Home, Calendar, IndianRupee, Info,
+  ArrowLeft, Loader2, Receipt, Home, Calendar, IndianRupee, Info, FileDown,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,9 +16,18 @@ import { UpiQrPayCard } from "@/components/billing/UpiQrPayCard";
 import { OnlinePayCard } from "@/components/billing/OnlinePayCard";
 import { toast } from "sonner";
 import { toSafeFinanceError } from "@/lib/finance-safe-error";
+import { BillSheet, type PrintableBillDetail } from "@/components/billing/BillSheet";
+import { downloadBillPdf } from "@/lib/bill-download";
 
 export const Route = createFileRoute("/_resident/app/bills/$id")({
-  head: () => ({ meta: [{ title: "Bill — SociyoHub" }] }),
+  head: () => ({ meta: [
+    { title: "My Maintenance Bill — SociyoHub" },
+    { name: "description", content: "View your authorized home maintenance bill, its full charges and payment status, and download a copy." },
+    { property: "og:title", content: "My Maintenance Bill — SociyoHub" },
+    { property: "og:description", content: "Private access to your home bill details and downloads." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ResidentBillDetail,
 });
 
@@ -62,6 +71,9 @@ function ResidentBillDetail() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
+  const [printDetail, setPrintDetail] = useState<PrintableBillDetail | null>(null);
+  const [downloadBusy, setDownloadBusy] = useState(false);
+  const sheetHost = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -74,6 +86,13 @@ function ResidentBillDetail() {
         if (cancelled) return;
         setBill(res.bill as unknown as Bill);
         setLines((res.lines ?? []) as unknown as Line[]);
+        setPrintDetail({
+          bill: res.bill as unknown as Bill,
+          lines: (res.lines ?? []) as unknown as Line[],
+          society: res.society,
+          flat: res.flat,
+          resident: res.resident,
+        });
       } catch (e) {
         if (cancelled) return;
         const safe = toSafeFinanceError(e);
@@ -85,6 +104,19 @@ function ResidentBillDetail() {
     })();
     return () => { cancelled = true; };
   }, [id, load, reloadKey]);
+
+  async function onDownload() {
+    const sheet = sheetHost.current?.querySelector<HTMLElement>(".bill-sheet");
+    if (!sheet || !bill?.bill_number || downloadBusy) return;
+    setDownloadBusy(true);
+    try {
+      await downloadBillPdf(sheet, bill.bill_number);
+    } catch {
+      toast.error(t("common.error"));
+    } finally {
+      setDownloadBusy(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -178,7 +210,7 @@ function ResidentBillDetail() {
               {lines.length > 0 && (
                 <ul className="divide-y divide-border border-t border-border">
                   {lines.map((l) => (
-                    <li key={l.id} className="flex items-center justify-between gap-3 py-2"><span className="truncate">{l.description ?? l.kind ?? t("rbd.charge")}</span><span className="shrink-0 font-medium tabular-nums">{INR(l.amount)}</span></li>
+                    <li key={l.id} className="flex items-start justify-between gap-3 py-2"><span className="min-w-0 break-words">{l.description ?? l.kind ?? t("rbd.charge")}</span><span className="shrink-0 font-medium tabular-nums">{INR(l.amount)}</span></li>
                   ))}
                 </ul>
               )}
@@ -187,6 +219,15 @@ function ResidentBillDetail() {
           </details>
         )}
       </article>
+
+      {printDetail && (
+        <>
+          <Button variant="outline" className="min-h-11 w-full" onClick={() => void onDownload()} disabled={downloadBusy || !bill.bill_number} aria-busy={downloadBusy}>
+            {downloadBusy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FileDown className="h-4 w-4 mr-2" />}{t("common.download")}
+          </Button>
+          <div ref={sheetHost}><BillSheet detail={printDetail} /></div>
+        </>
+      )}
 
       {open && (
         <section aria-labelledby="pay-h" className="space-y-3">

@@ -71,9 +71,9 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] Guard join + shift flow signed in end-to-end — blocked: needs a separate test guard account with its own phone
 
 ## Owner attachment — Nov 28: four plans and app changes
-- [ ] Four-plan pricing, management add-on, accounting tiers and access matrix — awaiting plan approval; live database paused; Advanced device threshold basis awaiting owner answer.
-- [ ] Read-only bill details and on-demand downloads in every plan; Bill Studio in paid plans — awaiting plan approval.
-- [ ] Five-button role-aware navigation, white/light-blue theme, Profile settings and page/button map — awaiting plan approval.
-- [ ] SociyoHub marketplace categories, vendor registration and configurable commissions — awaiting plan approval; real fulfilment/payment terms must be configured, not invented.
-- [ ] QR self-service visitors, official invitation delivery, device eligibility and one-hour guard visibility — awaiting plan approval; messaging provider/device provisioning unavailable.
-- [ ] Paid resident privacy controls and Advanced/Premium admin display controls — awaiting plan approval; preserve mandatory security protections on Free.
+- [ ] Four-plan pricing, management add-on, accounting tiers and access matrix — approved; blocked by paused Cloud and isolated hosted-rollout strategy. Owner confirmed management fees count toward the ₹1,500/month device threshold (75 Advanced flats with management; 150 without; tax excluded).
+- [ ] Read-only bill details and on-demand downloads in every plan; Bill Studio in paid plans — download controls implemented for existing committee/resident bill pages using the approved paper layout and stored number; 41 isolated checks passed and preview build OK. Signed-in/rendered PDF verification unavailable while Cloud is paused; Free-plan access and paid Studio rollout still blocked. No live data/schema changes.
+- [ ] Five-button role-aware navigation, white/light-blue theme, Profile settings and page/button map — approved; waits for pricing/billing closure under the approved implementation order.
+- [ ] SociyoHub marketplace categories, vendor registration and configurable commissions — approved; waits for preceding closure and active Cloud; real fulfilment/payment terms must be configured, not invented.
+- [ ] QR self-service visitors, official invitation delivery, device eligibility and one-hour guard visibility — approved; waits for preceding closure, active Cloud, messaging provider/device provisioning.
+- [ ] Paid resident privacy controls and Advanced/Premium admin display controls — approved; waits for preceding closure and active Cloud; preserve mandatory security protections on Free.

@@ -2,12 +2,20 @@ import { tu } from "@/lib/i18n";
 import { formatDate } from "@/utils/format";
 import type { AdminBillDetail } from "@/lib/billing-generate.functions";
 
+export type PrintableBillDetail = {
+  bill: Pick<AdminBillDetail["bill"], "bill_number" | "bill_date" | "due_date" | "total_payable" | "amount" | "adjustments">;
+  lines: AdminBillDetail["lines"];
+  society: AdminBillDetail["society"];
+  flat: AdminBillDetail["flat"];
+  resident: AdminBillDetail["resident"];
+};
+
 /**
  * Default printable bill layout (owner-approved sample): society header,
  * bill details, resident details, maintenance charges table, final total bar,
  * thank-you note and chairman signature line. Hidden on screen, shown in print.
  */
-export function BillSheet({ detail }: { detail: AdminBillDetail }) {
+export function BillSheet({ detail }: { detail: PrintableBillDetail }) {
   const b = detail.bill;
   const inr = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
   const house = `${detail.flat?.block_name ? `${detail.flat.block_name}-` : ""}${detail.flat?.flat_number ?? "—"}`;

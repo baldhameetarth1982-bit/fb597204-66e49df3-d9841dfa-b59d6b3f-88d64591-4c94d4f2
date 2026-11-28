@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Loader2, ArrowLeft, Receipt, IndianRupee, Calendar, Home,
   XCircle, FileDown, Share2, Ban, Info,
@@ -22,9 +22,17 @@ import { BillAdjustmentsPanel } from "@/components/billing/BillAdjustmentsPanel"
 import { useSocietyId } from "@/hooks/useSocietyId";
 import { tu } from "@/lib/i18n";
 import { BillSheet } from "@/components/billing/BillSheet";
+import { downloadBillPdf } from "@/lib/bill-download";
 
 export const Route = createFileRoute("/_society/society/bills/$id")({
-  head: () => ({ meta: [{ title: "Bill Detail — SociyoHub" }] }),
+  head: () => ({ meta: [
+    { title: "Society Bill Details — SociyoHub" },
+    { name: "description", content: "View authorized society bill details, charges and history, and download the existing bill." },
+    { property: "og:title", content: "Society Bill Details — SociyoHub" },
+    { property: "og:description", content: "Authorized committee access to bill details and downloads." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: BillDetailPage,
 });
 
@@ -50,6 +58,8 @@ function BillDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelBusy, setCancelBusy] = useState(false);
+  const [downloadBusy, setDownloadBusy] = useState(false);
+  const sheetHost = useRef<HTMLDivElement>(null);
   const isAdmin = hasRole?.("society_admin") || hasRole?.("super_admin");
 
   useEffect(() => {
@@ -94,6 +104,19 @@ function BillDetailPage() {
       toast.error(toSafeFinanceError(e).message);
     } finally {
       setCancelBusy(false);
+    }
+  }
+
+  async function onDownload() {
+    const sheet = sheetHost.current?.querySelector<HTMLElement>(".bill-sheet");
+    if (!sheet || !detail?.bill.bill_number || downloadBusy) return;
+    setDownloadBusy(true);
+    try {
+      await downloadBillPdf(sheet, detail.bill.bill_number);
+    } catch {
+      toast.error(tu("common.error"));
+    } finally {
+      setDownloadBusy(false);
     }
   }
 
@@ -174,9 +197,9 @@ function BillDetailPage() {
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-5 text-sm font-medium hover:bg-muted/40">{tu("op.charges")}{detail.lines.length})<span className="text-xs text-muted-foreground group-open:hidden">{tu("rbd.show")}</span></summary>
               <ul className="divide-y divide-border px-5 pb-3">
                 {detail.lines.map((l) => (
-                  <li key={String(l.id)} className="flex items-center justify-between py-2 text-sm">
-                    <span className="truncate">{(l.description as string | null) ?? (l.kind as string | null) ?? tu("rbd.charge")}</span>
-                    <span className="font-medium tabular-nums">₹{Number(l.amount ?? 0).toLocaleString("en-IN")}</span>
+                  <li key={String(l.id)} className="flex items-start justify-between gap-3 py-2 text-sm">
+                    <span className="min-w-0 break-words">{(l.description as string | null) ?? (l.kind as string | null) ?? tu("rbd.charge")}</span>
+                    <span className="shrink-0 font-medium tabular-nums">₹{Number(l.amount ?? 0).toLocaleString("en-IN")}</span>
                   </li>
                 ))}
               </ul>
@@ -211,6 +234,7 @@ function BillDetailPage() {
 
         <aside className="space-y-2" aria-label={tu("op.bill_actions")}>
           <Button className="h-11 w-full rounded-xl" onClick={() => void onShare()}><Share2 className="h-4 w-4 mr-2" />{tu("op.share_with_resident")}</Button>
+          <Button variant="outline" className="h-11 w-full rounded-xl" onClick={() => void onDownload()} disabled={downloadBusy || !bill.bill_number} aria-busy={downloadBusy}>{downloadBusy ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <FileDown className="h-4 w-4 mr-2" />}{tu("common.download")}</Button>
           <Button variant="outline" className="h-11 w-full rounded-xl" onClick={() => window.print()}><FileDown className="h-4 w-4 mr-2" />{tu("op.print_pdf")}</Button>
           {state.code !== "paid" && state.code !== "cancelled" && (
             <Button asChild variant="outline" className="h-11 w-full rounded-xl"><Link to="/society/payments">{tu("op.record_or_verify_a_payment")}</Link></Button>
@@ -244,7 +268,7 @@ function BillDetailPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <BillSheet detail={detail} />
+      <div ref={sheetHost}><BillSheet detail={detail} /></div>
     </PageShell>
   );
 }

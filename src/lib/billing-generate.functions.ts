@@ -486,9 +486,36 @@ export const getResidentBillDetail = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!link) throw new Error(mapBillingError("bill_not_found"));
 
-    const { data: lines } = await context.supabase
+    const { data: lines, error: linesError } = await context.supabase
       .from("bill_line_items")
       .select("id, kind, description, amount")
       .eq("bill_id", data.billId);
-    return { bill, lines: lines ?? [] };
+    if (linesError) throw new Error(mapBillingError("operation_failed"));
+
+    // Printable context is read only after ownership succeeds, using the same
+    // caller's RLS client. The resident's own profile is never another occupant's.
+    const [flatRes, societyRes, profileRes] = await Promise.all([
+      context.supabase.from("flats").select("flat_number, block_id").eq("id", bill.flat_id).maybeSingle(),
+      context.supabase.from("societies").select("name, registration_number, registration_no, full_address, address, city").eq("id", bill.society_id).maybeSingle(),
+      context.supabase.from("profiles").select("full_name, phone, property_number, ugvcl_number, share_certificate_number").eq("id", context.userId).maybeSingle(),
+    ]);
+    if (flatRes.error || societyRes.error || profileRes.error) throw new Error(mapBillingError("operation_failed"));
+    let blockName: string | null = null;
+    if (flatRes.data?.block_id) {
+      const blockRes = await context.supabase.from("blocks").select("name").eq("id", flatRes.data.block_id).maybeSingle();
+      if (blockRes.error) throw new Error(mapBillingError("operation_failed"));
+      blockName = blockRes.data?.name ?? null;
+    }
+    const so = societyRes.data;
+    return {
+      bill,
+      lines: lines ?? [],
+      society: so ? {
+        name: so.name,
+        registration: so.registration_number || so.registration_no || null,
+        address: so.full_address || [so.address, so.city].filter(Boolean).join(", ") || null,
+      } : null,
+      flat: flatRes.data ? { flat_number: flatRes.data.flat_number, block_name: blockName } : null,
+      resident: profileRes.data,
+    };
   });

@@ -35,7 +35,7 @@ Implement the attached requirements without replacing working systems, changing 
 - Preserve GST, term discounts, custom pricing above 300 flats and mid-period upgrade/next-period downgrade behavior unless explicitly changed.
 - Preserve unmapped existing features in their current equivalent paid tiers; publish an exhaustive entitlement comparison before rollout.
 - Resolve “both AI features” against existing AI Secretary/Digest surfaces; do not silently unlock every unrelated AI tool or invent quotas.
-- **Open decision:** whether management fees count toward Advanced’s ₹1,500/month device threshold. Hold this eligibility rule until answered; equality must qualify.
+- **Confirmed:** management fees count toward Advanced’s ₹1,500/month device threshold; tax does not. Advanced qualifies at 75 flats with management or 150 flats without it; equality qualifies.
 - Device entitlement is not proof that hardware was shipped. Track requested/provisioned availability honestly.
 
 ## 2. Bills: records first, files only when requested

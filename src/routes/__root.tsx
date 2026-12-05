@@ -147,7 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
-      { name: "theme-color", content: "#123047" },
+      { name: "theme-color", content: "#096ACB" },
       { title: "SociyoHub — Society management, simplified" },
       { name: "description", content: "Collect maintenance, share notices and manage your housing society — all in one beautiful app." },
       { property: "og:title", content: "SociyoHub — Society management, simplified" },

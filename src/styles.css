@@ -8,17 +8,10 @@
  * SociyoHub theme — sampled from the official app-UI reference (Pass 1).
  * DEFAULT = light. OPTIONAL = dark (.dark on <html>).
  *
- * Reference-derived colors:
- *   Primary brand teal   #00A896  (sampled cluster #009080 / #00A090)
- *   Accent teal          #06B6A4
- *   Foreground navy      #0B2545
- *   Background app       #F6F8F7  (soft off-white)
- *   Card surface         #FFFFFF
- *   Border               #E3E8E6
- *   Success              #10B981
- *   Warning              #F59E0B
- *   Destructive          #E11D48
- *   Info                 #2563EB
+ * Colours (owner choice, Dec 2026): white + light blue.
+ *   Primary blue  oklch(0.53 0.17 255) ≈ #096ACB  (phone top bar uses the same)
+ *   Background    near-white with a faint blue tint; cards #FFFFFF
+ *   Green/amber/red stay for status only (paid, verified, warning, error).
  *
  * Perf rules: no backdrop-filter, no heavy drop-shadows. Subtle 1px borders + soft shadows allowed.
  * Sizing: 48px minimum interactive height, 12px corner radius default.

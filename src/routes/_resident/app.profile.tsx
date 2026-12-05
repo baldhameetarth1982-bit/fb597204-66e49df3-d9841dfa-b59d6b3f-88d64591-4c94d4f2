@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ElderModeToggle } from "@/components/resident/ElderMode";
-import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { userMessage } from "@/lib/user-error";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,11 +12,12 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LogOut, Copy, Wallet, LifeBuoy, Share2, Loader2, ChevronRight, Home, Users, Car, Wrench, History, ShieldCheck, Trophy, Languages, RefreshCw, FileText } from "lucide-react";
+import { LogOut, Copy, Wallet, LifeBuoy, Share2, Loader2, Home, Users, Car, Wrench, History, ShieldCheck, Trophy, Languages, RefreshCw, FileText, Settings } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { LanguageSelector } from "@/components/shared/LanguageSelector";
+import { ShortcutGroups } from "@/components/shared/ShortcutGroups";
 
 export const Route = createFileRoute("/_resident/app/profile")({
   head: () => ({ meta: [
@@ -33,21 +34,6 @@ export const Route = createFileRoute("/_resident/app/profile")({
 const ROLE_KEY: Record<string, string> = {
   resident: "prof.role.resident", society_admin: "st.committeeAdmin", block_admin: "prof.role.blockAdmin", security: "nav.security", super_admin: "prof.role.platformAdmin",
 };
-
-function NavRow({ to, icon: Icon, label, hint }: { to: string; icon: ComponentType<{ className?: string }>; label: string; hint?: string }) {
-  return (
-    <li>
-      <Link to={to as "/app/family"} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-        <Icon className="h-5 w-5 shrink-0 text-primary" aria-hidden />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-medium">{label}</span>
-          {hint && <span className="block text-xs text-muted-foreground">{hint}</span>}
-        </span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-      </Link>
-    </li>
-  );
-}
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -99,12 +85,19 @@ function ProfilePage() {
         </div>
       </Group>
 
-      <Group title={t("prof.g.help")}>
-        <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
-          <NavRow to="/support" icon={LifeBuoy} label={t("settings.help")} />
-          <NavRow to="/terms" icon={FileText} label={t("prof.terms")} />
-        </ul>
-      </Group>
+      <ShortcutGroups
+        upgradeTo="/app/plan-required"
+        groups={[
+          { title: "common.account", shortcuts: [{ to: "/settings", label: "nav.settings", icon: Settings }] },
+          {
+            title: "prof.g.help",
+            shortcuts: [
+              { to: "/support", label: "settings.help", icon: LifeBuoy },
+              { to: "/terms", label: "prof.terms", icon: FileText },
+            ],
+          },
+        ]}
+      />
 
       <div className="border-t pt-6">
         <Button variant="outline" className="w-full min-h-12 text-destructive border-destructive/30 hover:bg-destructive/5 hover:text-destructive" onClick={() => setConfirmOut(true)}>

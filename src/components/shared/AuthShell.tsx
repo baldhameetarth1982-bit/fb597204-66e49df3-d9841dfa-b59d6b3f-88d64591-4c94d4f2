@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/shared/Logo";
 import { SociyoHubLogo } from "@/components/shared/SociyoHubLogo";
-import { tu } from "@/lib/i18n";
 
 /** Minimal centered shell for /login, /forgot-password, /reset-password. */
 export function AuthShell({ children }: { children: ReactNode }) {
@@ -16,9 +15,6 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="rounded-lg border border-border bg-card p-6 shadow-[var(--elevation-3)] md:p-8">
           {children}
         </div>
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          {tu("auth.tagline")}
-        </p>
       </div>
     </main>
   );

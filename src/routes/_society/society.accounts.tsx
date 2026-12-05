@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Calculator, Landmark, Loader2, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { FeatureGate } from "@/components/subscription/FeatureGate";
-import { AccountsCenterTabs } from "@/components/nav/AccountsCenterTabs";
+import { ACCOUNTING_SECTIONS } from "@/components/nav/AccountingCenterNav";
+import { ShortcutGroups, type ShortcutGroup } from "@/components/shared/ShortcutGroups";
 import { MobileHero } from "@/components/shared/MobileHero";
 import { StatPill, StatPillRow } from "@/components/shared/StatPill";
 import { SectionCard } from "@/components/shared/SectionCard";
@@ -32,6 +33,15 @@ export const Route = createFileRoute("/_society/society/accounts")({
   ] }),
   component: () => <FeatureGate feature="accounts_center"><AccountsPage /></FeatureGate>,
 });
+
+// Accounting Center landing: one circular shortcut per existing page, grouped by
+// the same four sections as the in-page Accounting Center buttons (overview is this page).
+const ACCOUNTING_GROUPS: ShortcutGroup[] = ACCOUNTING_SECTIONS.map((s) => ({
+  title: s.label,
+  shortcuts: s.pages
+    .filter((p) => p.to !== "/society/accounts")
+    .map((p) => ({ to: p.to, label: p.label, icon: p.icon, feature: p.feature })),
+}));
 
 const INR = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 });
 type BookRow = z.infer<typeof bookRowSchema>;
@@ -84,10 +94,10 @@ function AccountsPage() {
   }
 
   return <div className="pb-[calc(96px+env(safe-area-inset-bottom))]">
-    <MobileHero eyebrow={tu("accountsTabs.label")} title={tu("op.canonical_finances")} subtitle={tu("op.journal_backed_balances_cash_book")} icon={Calculator} variant="teal"
+    <MobileHero eyebrow={tu("accountsTabs.label")} title={tu("ln.acc.center")} subtitle={tu("op.journal_backed_balances_cash_book")} icon={Calculator} variant="teal"
       stats={<StatPillRow><StatPill label={tu("nav.income")} value={heroValue(o?.income)} icon={TrendingUp}/><StatPill label={tu("acc.expense")} value={heroValue(o?.expense)} icon={TrendingDown}/><StatPill label={tu("acc.net")} value={heroValue(o?.net_movement)}/></StatPillRow>} />
     <div className="px-4 pt-4 space-y-4 max-w-5xl mx-auto md:px-8">
-      <AccountsCenterTabs />
+      <ShortcutGroups groups={ACCOUNTING_GROUPS} upgradeTo="/society/subscription" />
       <SectionCard title={tu("op.reporting_period")} description={tu("op.canonical_journal_only")}>
         <div className="grid grid-cols-2 gap-3"><div><Label>{tu("common.from")}</Label><Input aria-label={tu("common.from")} type="date" value={from} onChange={e=>setFrom(e.target.value)}/></div><div><Label>To</Label><Input aria-label="To" type="date" value={to} onChange={e=>setTo(e.target.value)}/></div></div>
       </SectionCard>

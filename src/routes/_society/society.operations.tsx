@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { PageHeader, PageShell } from "@/components/shared/PageHeader";
-import { cn } from "@/lib/utils";
+import { Users, Truck, CalendarClock, Package, Boxes, ShoppingCart, BarChart3 } from "lucide-react";
+import { ShortcutGroups, type ShortcutGroup } from "@/components/shared/ShortcutGroups";
 import { PurchasesTab } from "@/features/procurement/procurement";
 import { MaintenanceScheduleTab } from "@/components/operations/MaintenanceScheduleTab";
 import { HelpdeskReportsTab } from "@/components/operations/HelpdeskReportsTab";
@@ -16,23 +16,35 @@ export const Route = createFileRoute("/_society/society/operations")({
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>): { tab?: Tab } =>
+    TAB_KEYS.includes(s["tab"] as Tab) ? { tab: s["tab"] as Tab } : {},
   component: OperationsPage,
 });
 
-const TABS = [["staff", "Staff"], ["vendors", "Vendors"], ["maintenance", "Maintenance"], ["assets", "Assets"], ["inventory", "Inventory"], ["purchases", "Purchases"], ["reports", "Reports"]] as const;
-type Tab = (typeof TABS)[number][0];
+const TAB_KEYS = ["staff", "vendors", "maintenance", "assets", "inventory", "purchases", "reports"] as const;
+type Tab = (typeof TAB_KEYS)[number];
+
+// Circular section picker: each circle opens that section below (kept in the URL).
+const SECTIONS: { title: string; items: [Tab, string, ShortcutGroup["shortcuts"][number]["icon"]][] }[] = [
+  { title: "People", items: [["staff", "Staff", Users], ["vendors", "Vendors", Truck]] },
+  { title: "Upkeep", items: [["maintenance", "Maintenance", CalendarClock], ["assets", "Assets", Package], ["inventory", "Inventory", Boxes]] },
+  { title: "Purchases & reports", items: [["purchases", "Purchases", ShoppingCart], ["reports", "Reports", BarChart3]] },
+];
 
 function OperationsPage() {
-  const [tab, setTab] = useState<Tab>("staff");
+  const tab = Route.useSearch().tab ?? "staff";
+  const groups: ShortcutGroup[] = SECTIONS.map((g) => ({
+    title: g.title,
+    shortcuts: g.items.map(([key, label, icon]) => ({
+      to: "/society/operations", label, icon, search: { tab: key }, active: tab === key,
+    })),
+  }));
   return (
     <PageShell>
       <PageHeader title={tu("nav.operations")} description={tu("op.staff_vendors_assets_and_stock")} />
-      <div role="tablist" aria-label={tu("op.operations_sections")} className="mb-4 grid grid-cols-3 gap-1 sm:grid-cols-7 rounded-2xl bg-muted p-1">
-        {TABS.map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={cn("min-h-11 rounded-xl text-sm font-medium", tab === k ? "bg-background shadow-sm" : "text-muted-foreground")}>{l}</button>
-        ))}
-      </div>
+      <nav aria-label={tu("op.operations_sections")} className="mb-6">
+        <ShortcutGroups groups={groups} upgradeTo="/society/subscription" />
+      </nav>
       {tab === "staff" && <StaffTab />}
       {tab === "vendors" && <VendorsTab />}
       {tab === "maintenance" && <MaintenanceScheduleTab />}

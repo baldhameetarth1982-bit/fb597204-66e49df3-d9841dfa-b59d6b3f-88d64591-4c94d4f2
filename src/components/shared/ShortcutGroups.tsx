@@ -14,6 +14,8 @@ export type Shortcut = {
   feature?: FeatureKey;
   /** Optional search params for the destination (ignored when locked). */
   search?: Record<string, unknown>;
+  /** Marks the shortcut for the section currently shown below (in-page section pickers). */
+  active?: boolean;
 };
 
 export type ShortcutGroup = {
@@ -60,6 +62,7 @@ export function ShortcutGroups({
                       to={(locked ? upgradeTo : s.to) as never}
                       search={(locked ? undefined : s.search) as never}
                       aria-label={locked && required ? `${label} — ${PLAN_LABELS[required]}` : label}
+                      aria-current={s.active ? "page" : undefined}
                       className="group flex flex-col items-center gap-2 rounded-xl p-1 text-center outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                     >
                       <span
@@ -67,7 +70,9 @@ export function ShortcutGroups({
                           "relative grid h-14 w-14 place-items-center rounded-full transition-transform duration-200 ease-out group-active:scale-95 motion-reduce:transition-none",
                           locked
                             ? "bg-muted text-muted-foreground"
-                            : "bg-primary/10 text-primary group-hover:bg-primary/15",
+                            : s.active
+                              ? "bg-primary text-primary-foreground"
+                              : "bg-primary/10 text-primary group-hover:bg-primary/15",
                         )}
                       >
                         <s.icon className="h-6 w-6" />

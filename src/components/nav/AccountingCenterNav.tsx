@@ -5,8 +5,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tu } from "@/lib/i18n";
+import type { FeatureKey } from "@/lib/plan-features";
 
-type Page = { to: string; label: string; icon: typeof Wallet; exact?: boolean; also?: string[] };
+/** feature: the plan feature the destination page is gated on (shown locked on landing shortcuts). */
+type Page = { to: string; label: string; icon: typeof Wallet; exact?: boolean; also?: string[]; feature?: FeatureKey };
 type Section = { key: string; label: string; icon: typeof Wallet; pages: Page[] };
 
 /**
@@ -19,19 +21,19 @@ export const ACCOUNTING_SECTIONS: Section[] = [
     pages: [
       { to: "/society/accounts", label: "ln.acc.overview", icon: Wallet, exact: true },
       { to: "/society/income", label: "ln.acc.income", icon: Coins },
-      { to: "/society/expenses", label: "ln.acc.expenses", icon: TrendingDown },
-      { to: "/society/vouchers", label: "ln.acc.vouchers", icon: FileText },
+      { to: "/society/expenses", label: "ln.acc.expenses", icon: TrendingDown, feature: "expenses" },
+      { to: "/society/vouchers", label: "ln.acc.vouchers", icon: FileText, feature: "expenses" },
       { to: "/society/qr", label: "ln.acc.smartQr", icon: QrCode },
-      { to: "/society/budgets", label: "ln.acc.budgets", icon: PiggyBank },
+      { to: "/society/budgets", label: "ln.acc.budgets", icon: PiggyBank, feature: "accounts_center" },
     ],
   },
   {
     key: "ledger", label: "ln.acc.ledger", icon: BookOpen,
     pages: [
-      { to: "/society/ledger", label: "ln.acc.transactions", icon: BookOpen },
-      { to: "/society/books", label: "ln.acc.books", icon: Scale },
-      { to: "/society/reports", label: "ln.acc.reports", icon: BarChart3 },
-      { to: "/society/auditor-pack", label: "ln.acc.auditorPack", icon: FileCheck2 },
+      { to: "/society/ledger", label: "ln.acc.transactions", icon: BookOpen, feature: "ledger" },
+      { to: "/society/books", label: "ln.acc.books", icon: Scale, feature: "accounts_center" },
+      { to: "/society/reports", label: "ln.acc.reports", icon: BarChart3, feature: "advanced_reports" },
+      { to: "/society/auditor-pack", label: "ln.acc.auditorPack", icon: FileCheck2, feature: "advanced_reports" },
     ],
   },
   {
@@ -42,13 +44,13 @@ export const ACCOUNTING_SECTIONS: Section[] = [
       { to: "/society/payments", label: "ln.acc.payments", icon: Wallet },
       { to: "/society/defaulters", label: "ln.acc.dues", icon: AlertTriangle },
       { to: "/society/receipts", label: "ln.acc.receipts", icon: Receipt },
-      { to: "/society/bill-studio", label: "ln.acc.templates", icon: LayoutTemplate },
+      { to: "/society/bill-studio", label: "ln.acc.templates", icon: LayoutTemplate, feature: "bill_templates" },
       { to: "/society/billing-settings", label: "ln.acc.settings", icon: SlidersHorizontal },
     ],
   },
   {
     key: "events", label: "ln.acc.events", icon: PartyPopper,
-    pages: [{ to: "/society/event-money", label: "ln.acc.eventMoney", icon: PartyPopper }],
+    pages: [{ to: "/society/event-money", label: "ln.acc.eventMoney", icon: PartyPopper, feature: "accounts_center" }],
   },
 ];
 

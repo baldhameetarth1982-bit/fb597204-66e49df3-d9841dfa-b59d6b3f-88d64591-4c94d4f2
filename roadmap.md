@@ -83,3 +83,9 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] Move remaining module landing pages (Accounting Center, Operations, Community, Profile) to the same layout — waiting on owner OK
 - [x] Colours: owner chose white + light blue; applied app-wide
 - [ ] Visitor device price (₹2,000 every paid plan vs free-device rule) — current rule kept, owner not yet answered
+
+## Owner follow-up — Dec 5 (first screen, circle layout, clean-up)
+- [x] First screen for signed-out visitors is the Login / Sign up screen (no landing page before it); Google button uses Google's colours
+- [x] Circle layout on Accounting Center, Operations and resident Profile
+- [x] Theme check: one theme-color tag, no duplicate colour variables
+- [ ] Signed-in phone checks of Accounting Center, Operations, Profile — blocked: Lovable Cloud paused (no Cloud credits)

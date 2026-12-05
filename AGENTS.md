@@ -24,3 +24,5 @@
 
 - Reverse OTP phone sign-in runs only through /api/public/auth/reverse-otp: the provider secret stays server-side, attempts are hashed one-time rows in reverse_otp_sessions, and sign-in succeeds only after a server check_otp_session call; the unsigned provider webhook is acknowledged but never trusted.
 - Guard shift hours live in guard_shifts and are enforced inside public._guard_session_ok/_guard_on_shift using database time (no row = legacy guard, unrestricted); guards join only via guard_join_requests + admin_review_guard_join_request, and guard_raise_sos works off-shift; so phone clocks/VPNs cannot open the gate and guards stay separate from residents.
+- Sign-in UI lives in src/components/auth/LoginScreen.tsx and is rendered by both /login and / (signed-out); / never shows the marketing Landing (kept at /welcome), so the first screen is always sign in.
+- Section pickers inside one page (e.g. Operations) use ShortcutGroups with ?tab= search links and `active`; keeps the circle layout without fake destinations.

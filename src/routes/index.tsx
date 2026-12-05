@@ -3,7 +3,8 @@ import { Loader2 } from "lucide-react";
 import { structuredDataScript } from "@/lib/structured-data";
 import { useAuth } from "@/context/AuthContext";
 import { ROLE_HOME, ROLES } from "@/config/roles";
-import { Landing } from "@/components/landing/Landing";
+import { LoginScreen } from "@/components/auth/LoginScreen";
+import { LegalFooter } from "@/components/shared/LegalFooter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,9 +34,19 @@ export const Route = createFileRoute("/")({
 function IndexRedirect() {
   const { isLoading, isAuthenticated, primaryRole, profile } = useAuth();
 
-  // Visitors and search engines get the real home page (server-rendered), not a spinner or a redirect.
+  // Owner rule: the very first screen for anyone signed out is sign in / sign up.
+  // No marketing page in front of it (the product overview lives at /welcome).
   const hydrated = useHydrated();
-  if (!hydrated || (!isLoading && !isAuthenticated)) return <Landing />;
+  if (!hydrated || (!isLoading && !isAuthenticated)) {
+    return (
+      <div className="min-h-dvh flex flex-col bg-background">
+        <div className="flex-1">
+          <LoginScreen />
+        </div>
+        <LegalFooter compact />
+      </div>
+    );
+  }
   if (isLoading) {
     return (
       <div className="min-h-[60vh] grid place-items-center text-muted-foreground">

@@ -438,7 +438,7 @@ function IncomeCategoryAssistant({ record, onRefresh, onReview }: { record: Inco
     <SectionCard title={tu("op.ai_category_review")}>
       <div className="space-y-3 text-sm">
         <p className="text-muted-foreground">{tu("op.ai_can_suggest_a_category")}</p>
-        <div className="rounded-lg border border-teal-600/25 bg-teal-600/5 p-3 space-y-1" aria-live="polite">
+        <div className="rounded-lg border border-primary/25 bg-primary/5 p-3 space-y-1" aria-live="polite">
           {m.isPending ? <p>{tu("op.reviewing_available_categories_this_may")}</p> : result?.status === "suggested" ? (
             <>
               <p className="font-semibold">{tu("op.suggested")} {result.categoryName} · {result.confidence} {tu("op.confidence")}</p>

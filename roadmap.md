@@ -81,4 +81,5 @@ Stage 3C/3D runtime verification paused by owner.
 ## Owner master file — Dec 5: page structure
 - [x] Shared grouped circular-icon layout (3 per row) — committee More page and resident Services page use it
 - [ ] Move remaining module landing pages (Accounting Center, Operations, Community, Profile) to the same layout — waiting on owner OK
-- [ ] Colours (navy/teal vs white/light-blue) and visitor device price — waiting on owner's answer
+- [x] Colours: owner chose white + light blue; applied app-wide
+- [ ] Visitor device price (₹2,000 every paid plan vs free-device rule) — current rule kept, owner not yet answered

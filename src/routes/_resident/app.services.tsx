@@ -13,6 +13,7 @@ import {
   CalendarDays,
   Store,
 } from "lucide-react";
+import { ShortcutGroups, type ShortcutGroup } from "@/components/shared/ShortcutGroups";
 import { ServiceDirectory } from "@/components/discovery/ServiceDirectory";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/context/AuthContext";
@@ -36,23 +37,35 @@ function ServicesScreen() {
     roles.includes("society_admin" as never) ||
     roles.includes("block_admin" as never);
 
-  const primary = [
-    { to: "/app/amenities", title: t("mod.amenities"), desc: t("sv.amenitiesDesc"), icon: CalendarDays, accent: "bg-primary/10 text-primary" },
-    { to: "/app/visitors", title: t("sv.myVisitors"), desc: t("sv.myVisitorsDesc"), icon: Users, accent: "bg-primary/10 text-primary" },
-    { to: "/app/vehicles", title: t("nav.vehicles"), desc: t("sv.vehiclesDesc"), icon: Car, accent: "bg-primary/10 text-primary" },
-    { to: "/app/helpdesk", title: t("home.qa.complaints"), desc: t("sv.complaintsDesc"), icon: AlertCircle, accent: "bg-destructive/10 text-destructive" },
-    { to: "/app/events", title: t("sv.events"), desc: t("sv.eventsDesc"), icon: CalendarDays, accent: "bg-primary/10 text-primary" },
-    { to: "/app/classes", title: t("sv.classes"), desc: t("sv.classesDesc"), icon: CalendarDays, accent: "bg-primary/10 text-primary" },
-    { to: "/app/groups", title: t("sv.groups"), desc: t("sv.groupsDesc"), icon: Users, accent: "bg-primary/10 text-primary" },
-    { to: "/app/passes", title: t("sv.passes"), desc: t("sv.passesDesc"), icon: CalendarDays, accent: "bg-primary/10 text-primary" },
-    { to: "/app/community", title: t("cm.title"), desc: t("sv.communityDesc"), icon: Store, accent: "bg-primary/10 text-primary" },
-    { to: "/app/emergency", title: t("re.title"), desc: t("sv.emergencyDesc"), icon: Siren, accent: "bg-destructive/10 text-destructive" },
-  ] as const;
-
-  const more = [
-    { title: t("sv.dailyHelp"), icon: Sparkles,      cat: "daily_help" as const },
-    { title: t("mnt.title"), icon: Wrench,        cat: "maintenance" as const },
-    { title: t("sv.lostFound"), icon: PackageSearch, cat: "lost_found" as const },
+  const groups: ShortcutGroup[] = [
+    {
+      title: "sv.gate",
+      shortcuts: [
+        { to: "/app/visitors", label: "sv.myVisitors", icon: Shield },
+        { to: "/app/passes", label: "sv.passes", icon: CalendarDays },
+        { to: "/app/vehicles", label: "nav.vehicles", icon: Car },
+        { to: "/app/emergency", label: "re.title", icon: Siren },
+      ],
+    },
+    {
+      title: "nav.group.community",
+      shortcuts: [
+        { to: "/app/amenities", label: "mod.amenities", icon: CalendarDays },
+        { to: "/app/events", label: "sv.events", icon: CalendarDays },
+        { to: "/app/classes", label: "sv.classes", icon: CalendarDays },
+        { to: "/app/groups", label: "sv.groups", icon: Users },
+        { to: "/app/community", label: "cm.title", icon: Store },
+      ],
+    },
+    {
+      title: "nav.more",
+      shortcuts: [
+        { to: "/app/helpdesk", label: "home.qa.complaints", icon: AlertCircle },
+        { to: "/app/helpdesk", label: "sv.dailyHelp", icon: Sparkles, search: { cat: "daily_help", new: true } },
+        { to: "/app/helpdesk", label: "mnt.title", icon: Wrench, search: { cat: "maintenance", new: true } },
+        { to: "/app/helpdesk", label: "sv.lostFound", icon: PackageSearch, search: { cat: "lost_found", new: true } },
+      ],
+    },
   ];
 
   return (
@@ -81,58 +94,7 @@ function ServicesScreen() {
         </Link>
       )}
 
-      <section className="space-y-3">
-        <Link to="/app/visitors" className="block active:scale-[0.99] transition-transform">
-          <Card className="rounded-2xl">
-            <CardContent className="p-4 flex items-center gap-4 sm:p-4">
-              <div className="h-12 w-12 rounded-2xl grid place-items-center bg-primary/10 text-primary"><Shield className="h-6 w-6" /></div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold">{t("sv.gate")}</p>
-                <p className="text-xs text-muted-foreground">{t("sv.gateDesc")}</p>
-              </div>
-              <ChevronRight className="h-5 w-5 text-muted-foreground" />
-            </CardContent>
-          </Card>
-        </Link>
-
-        {primary.map(({ to, title, desc, icon: Icon, accent }) => (
-          <Link key={to} to={to} className="block active:scale-[0.99] transition-transform">
-            <Card className="rounded-2xl">
-              <CardContent className="p-4 flex items-center gap-4 sm:p-4">
-                <div className={`h-12 w-12 rounded-2xl grid place-items-center ${accent}`}>
-                  <Icon className="h-6 w-6" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-semibold">{title}</p>
-                  <p className="text-xs text-muted-foreground">{desc}</p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground" />
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </section>
-
-      <section>
-        <h2 className="px-1 mb-3 text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-          {t("nav.more")}
-        </h2>
-        <div className="grid grid-cols-3 gap-3">
-          {more.map(({ title, icon: Icon, cat }) => (
-            <Link
-              key={cat}
-              to="/app/helpdesk"
-              search={{ cat, new: true }}
-              className="rounded-2xl bg-secondary/60 hover:bg-secondary p-4 flex flex-col items-center gap-2 active:scale-[0.97] transition-transform"
-            >
-              <span className="h-10 w-10 rounded-xl bg-background grid place-items-center text-primary">
-                <Icon className="h-5 w-5" />
-              </span>
-              <span className="text-xs font-medium text-center">{title}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <ShortcutGroups groups={groups} upgradeTo="/app/plan-required" />
       <ServiceDirectory />
     </div>
   );

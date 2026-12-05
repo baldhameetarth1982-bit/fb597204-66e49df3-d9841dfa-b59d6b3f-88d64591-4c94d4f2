@@ -12,6 +12,8 @@ export type Shortcut = {
   icon: React.ComponentType<{ className?: string }>;
   /** Plan feature that unlocks this shortcut; locked shortcuts open the plan page. */
   feature?: FeatureKey;
+  /** Optional search params for the destination (ignored when locked). */
+  search?: Record<string, unknown>;
 };
 
 export type ShortcutGroup = {
@@ -53,9 +55,10 @@ export function ShortcutGroups({
                 const required = s.feature ? FEATURE_MIN_PLAN[s.feature] : null;
                 const label = t(s.label);
                 return (
-                  <li key={s.to + s.label} className="min-w-0">
+                  <li key={s.to + s.label + JSON.stringify(s.search ?? {})} className="min-w-0">
                     <Link
                       to={(locked ? upgradeTo : s.to) as never}
+                      search={(locked ? undefined : s.search) as never}
                       aria-label={locked && required ? `${label} — ${PLAN_LABELS[required]}` : label}
                       className="group flex flex-col items-center gap-2 rounded-xl p-1 text-center outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                     >

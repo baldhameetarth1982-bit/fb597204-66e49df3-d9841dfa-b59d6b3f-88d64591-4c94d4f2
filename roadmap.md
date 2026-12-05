@@ -79,6 +79,6 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] Paid resident privacy controls and Advanced/Premium admin display controls — approved; waits for preceding closure and active Cloud; preserve mandatory security protections on Free.
 
 ## Owner master file — Dec 5: page structure
-- [x] Shared grouped circular-icon layout (3 per row) — committee More page switched to it
-- [ ] Move other module landing pages to the same layout, one module at a time
+- [x] Shared grouped circular-icon layout (3 per row) — committee More page and resident Services page use it
+- [ ] Move remaining module landing pages (Accounting Center, Operations, Community, Profile) to the same layout — waiting on owner OK
 - [ ] Colours (navy/teal vs white/light-blue) and visitor device price — waiting on owner's answer

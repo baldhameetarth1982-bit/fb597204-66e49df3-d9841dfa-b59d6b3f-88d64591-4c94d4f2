@@ -5682,5 +5682,11 @@
   "ln.sh.save": "షిఫ్ట్‌ను సేవ్ చేయండి",
   "ln.sh.saved": "షిఫ్ట్ సేవ్ చేయబడింది",
   "ln.sh.approved": "గార్డు ఆమోదించబడ్డారు",
-  "ln.sh.rejected": "అభ్యర్థన తిరస్కరించబడింది"
+  "ln.sh.rejected": "అభ్యర్థన తిరస్కరించబడింది",
+  "op.sec_people": "వ్యక్తులు",
+  "op.sec_upkeep": "సంరక్షణ",
+  "op.sec_purchases_reports": "కొనుగోళ్లు & నివేదికలు",
+  "op.sec_staff": "స్టాఫ్",
+  "op.sec_maintenance": "మెయింటెనెన్స్",
+  "op.sec_purchases": "కొనుగోళ్లు"
 }

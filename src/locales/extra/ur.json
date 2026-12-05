@@ -5682,5 +5682,11 @@
   "ln.sh.save": "شفٹ محفوظ کریں",
   "ln.sh.saved": "شفٹ محفوظ ہو گئی",
   "ln.sh.approved": "گارڈ منظور ہو گیا",
-  "ln.sh.rejected": "درخواست مسترد کر دی گئی"
+  "ln.sh.rejected": "درخواست مسترد کر دی گئی",
+  "op.sec_people": "لوگ",
+  "op.sec_upkeep": "دیکھ بھال",
+  "op.sec_purchases_reports": "خریداری اور رپورٹس",
+  "op.sec_staff": "اسٹاف",
+  "op.sec_maintenance": "مرمت",
+  "op.sec_purchases": "خریداری"
 }

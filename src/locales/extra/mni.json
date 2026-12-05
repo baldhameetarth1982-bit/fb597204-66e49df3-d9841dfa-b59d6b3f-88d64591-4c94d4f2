@@ -5682,5 +5682,11 @@
   "ln.sh.save": "শিফ্ত থমজিল্লু",
   "ln.sh.saved": "শিফ্ত থমজিনখ্রে",
   "ln.sh.approved": "ঙাকশেল্লোই অয়াবা পীখ্রে",
-  "ln.sh.rejected": "হায়জরিবা অয়াবা পীখিদ্রে"
+  "ln.sh.rejected": "হায়জরিবা অয়াবা পীখিদ্রে",
+  "op.sec_people": "মীওই",
+  "op.sec_upkeep": "যেংশিনবা",
+  "op.sec_purchases_reports": "লৈবা অমসুং রিপোর্টশিং",
+  "op.sec_staff": "স্তাফ",
+  "op.sec_maintenance": "মেইনতেনেন্স",
+  "op.sec_purchases": "লৈবাশিং"
 }

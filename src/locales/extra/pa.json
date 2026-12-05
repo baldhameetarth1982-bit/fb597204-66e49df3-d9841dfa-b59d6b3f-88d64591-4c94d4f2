@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ਸ਼ਿਫਟ ਸੇਵ ਕਰੋ",
   "ln.sh.saved": "ਸ਼ਿਫਟ ਸੇਵ ਹੋ ਗਈ",
   "ln.sh.approved": "ਗਾਰਡ ਪ੍ਰਵਾਨ ਹੋਇਆ",
-  "ln.sh.rejected": "ਬੇਨਤੀ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ"
+  "ln.sh.rejected": "ਬੇਨਤੀ ਅਸਵੀਕਾਰ ਕੀਤੀ ਗਈ",
+  "op.sec_people": "ਲੋਕ",
+  "op.sec_upkeep": "ਦੇਖਭਾਲ",
+  "op.sec_purchases_reports": "ਖਰੀਦ ਅਤੇ ਰਿਪੋਰਟਾਂ",
+  "op.sec_staff": "ਸਟਾਫ",
+  "op.sec_maintenance": "ਰੱਖ-ਰਖਾਅ",
+  "op.sec_purchases": "ਖਰੀਦ"
 }

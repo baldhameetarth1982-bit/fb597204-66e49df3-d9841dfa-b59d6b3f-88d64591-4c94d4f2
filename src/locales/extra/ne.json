@@ -5682,5 +5682,11 @@
   "ln.sh.save": "सिफ्ट सुरक्षित गर्नुहोस्",
   "ln.sh.saved": "सिफ्ट सुरक्षित भयो",
   "ln.sh.approved": "गार्ड स्वीकृत भयो",
-  "ln.sh.rejected": "अनुरोध अस्वीकृत भयो"
+  "ln.sh.rejected": "अनुरोध अस्वीकृत भयो",
+  "op.sec_people": "मानिसहरू",
+  "op.sec_upkeep": "हेरचाह",
+  "op.sec_purchases_reports": "खरिद र रिपोर्टहरू",
+  "op.sec_staff": "स्टाफ",
+  "op.sec_maintenance": "मर्मत",
+  "op.sec_purchases": "खरिद"
 }

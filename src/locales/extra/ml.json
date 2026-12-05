@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ഷിഫ്റ്റ് സേവ് ചെയ്യുക",
   "ln.sh.saved": "ഷിഫ്റ്റ് സേവ് ചെയ്തു",
   "ln.sh.approved": "ഗാർഡിനെ അംഗീകരിച്ചു",
-  "ln.sh.rejected": "അഭ്യർത്ഥന നിരസിച്ചു"
+  "ln.sh.rejected": "അഭ്യർത്ഥന നിരസിച്ചു",
+  "op.sec_people": "ആളുകൾ",
+  "op.sec_upkeep": "പരിപാലനം",
+  "op.sec_purchases_reports": "വാങ്ങലുകളും റിപ്പോർട്ടുകളും",
+  "op.sec_staff": "സ്റ്റാഫ്",
+  "op.sec_maintenance": "മെയിന്റനൻസ്",
+  "op.sec_purchases": "വാങ്ങലുകൾ"
 }

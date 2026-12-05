@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
-import { Loader2, Mail, Lock, Phone, ArrowLeft } from "lucide-react";
+import { Loader2, Mail, Lock, Phone, ArrowLeft, Clock } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { ROLE_HOME, ROLES } from "@/config/roles";
 import { AuthShell } from "@/components/shared/AuthShell";
@@ -14,20 +14,18 @@ import { toast } from "sonner";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { ReverseOtpSignIn } from "@/components/auth/ReverseOtpSignIn";
 import { TruecallerButton } from "@/components/auth/TruecallerButton";
-import {
-  getCapabilities,
-  signInWithGoogleFirebase,
-  startTruecallerAuth,
-} from "@/lib/auth-service";
+import { getCapabilities, signInWithGoogleFirebase, startTruecallerAuth } from "@/lib/auth-service";
 import { useServerFn } from "@tanstack/react-start";
 import { assertLoginAllowed } from "@/lib/login-guard.functions";
 import { emailSignIn, emailSignUp } from "@/lib/email-auth.functions";
-import { Clock } from "lucide-react";
 import { LanguageSelector } from "@/components/shared/LanguageSelector";
+import { sanitizeNextPath } from "@/lib/safe-next";
 
 function goNext(next: string | undefined, fallback: () => void) {
-  if (next) {
-    window.location.href = next;
+  // Re-check here too: callers may forget, and an unsafe target must never leave the app.
+  const safe = sanitizeNextPath(next);
+  if (safe) {
+    window.location.href = safe;
     return;
   }
   fallback();
@@ -39,7 +37,8 @@ type Step = "choose" | "phone" | "email";
  * The one sign-in / sign-up screen. Shown at /login and as the very first
  * screen at / for signed-out visitors. Signed-in users are routed onward.
  */
-export function LoginScreen({ next }: { next?: string }) {
+export function LoginScreen({ next: rawNext }: { next?: string }) {
+  const next = sanitizeNextPath(rawNext);
   const navigate = useNavigate();
   const { isLoading, isAuthenticated, primaryRole, profile } = useAuth();
   const [step, setStep] = useState<Step>("choose");
@@ -55,6 +54,11 @@ export function LoginScreen({ next }: { next?: string }) {
   const signUpFn = useServerFn(emailSignUp);
   const { t } = useTranslation();
 
+  // Leave for the requested page after render, never during it.
+  useEffect(() => {
+    if (!isLoading && isAuthenticated && next) window.location.href = next;
+  }, [isLoading, isAuthenticated, next]);
+
   if (isLoading) {
     return (
       <AuthShell>
@@ -67,7 +71,6 @@ export function LoginScreen({ next }: { next?: string }) {
 
   if (isAuthenticated) {
     if (next) {
-      window.location.href = next;
       return (
         <AuthShell>
           <div className="min-h-[200px] grid place-items-center text-muted-foreground">
@@ -76,13 +79,11 @@ export function LoginScreen({ next }: { next?: string }) {
         </AuthShell>
       );
     }
-    if (primaryRole === ROLES.SUPER_ADMIN) return <Navigate to={ROLE_HOME[ROLES.SUPER_ADMIN]} replace />;
+    if (primaryRole === ROLES.SUPER_ADMIN)
+      return <Navigate to={ROLE_HOME[ROLES.SUPER_ADMIN]} replace />;
     if (primaryRole && profile?.society_id) return <Navigate to={ROLE_HOME[primaryRole]} replace />;
     return <Navigate to="/onboarding" search={{ ref: undefined }} replace />;
   }
-
-  const emailRedirect = `${window.location.origin}${next ?? "/"}`;
-
 
   async function submitEmail(e: React.FormEvent) {
     e.preventDefault();
@@ -91,13 +92,26 @@ export function LoginScreen({ next }: { next?: string }) {
     const addr = email.trim();
     try {
       if (mode === "signup") {
-        const r = await signUpFn({ data: { email: addr, password, fullName: fullName.trim() || undefined, next } });
-        if (!r.ok) { if (r.reason === "limited") setLimited(r.message); else toast.error(r.message); return; }
+        const r = await signUpFn({
+          data: { email: addr, password, fullName: fullName.trim() || undefined, next },
+        });
+        if (!r.ok) {
+          if (r.reason === "limited") setLimited(r.message);
+          else toast.error(r.message);
+          return;
+        }
         toast.success(t("auth.toast.created"));
       } else {
         const r = await signInFn({ data: { email: addr, password } });
-        if (!r.ok) { if (r.reason === "limited") setLimited(r.message); else toast.error(r.message); return; }
-        const { error } = await supabase.auth.setSession({ access_token: r.access_token, refresh_token: r.refresh_token });
+        if (!r.ok) {
+          if (r.reason === "limited") setLimited(r.message);
+          else toast.error(r.message);
+          return;
+        }
+        const { error } = await supabase.auth.setSession({
+          access_token: r.access_token,
+          refresh_token: r.refresh_token,
+        });
         if (error) throw error;
       }
     } catch {
@@ -132,8 +146,14 @@ export function LoginScreen({ next }: { next?: string }) {
     setLimited(null);
     try {
       const gate = await assertAllowed({ data: {} }).catch(() => null);
-      if (!gate) { toast.error(t("auth.toast.unreachable")); return; }
-      if (!gate.ok) { setLimited(gate.message); return; }
+      if (!gate) {
+        toast.error(t("auth.toast.unreachable"));
+        return;
+      }
+      if (!gate.ok) {
+        setLimited(gate.message);
+        return;
+      }
       const r = await signInWithGoogleFirebase();
       if (!r.ok) {
         if (/temporarily limited|too many/i.test(r.error ?? "")) setLimited(r.error!);
@@ -174,24 +194,29 @@ export function LoginScreen({ next }: { next?: string }) {
 
       <h1 className="type-headline text-center">
         {step === "email"
-          ? mode === "signin" ? t("auth.title.emailSignIn") : t("auth.title.createAccount")
+          ? mode === "signin"
+            ? t("auth.title.emailSignIn")
+            : t("auth.title.createAccount")
           : step === "phone"
             ? t("auth.title.phone")
             : t("auth.title.welcome")}
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground text-center">
-        {t("auth.tagline")}
-      </p>
+      <p className="mt-2 text-sm text-muted-foreground text-center">{t("auth.tagline")}</p>
       <div className="mt-3 flex justify-center">
         <LanguageSelector compact />
       </div>
 
       {limited && (
-        <div role="alert" className="mt-5 flex gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm">
+        <div
+          role="alert"
+          className="mt-5 flex gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm"
+        >
           <Clock className="h-5 w-5 shrink-0 text-warning" aria-hidden />
           <div>
             <p className="font-medium text-foreground">{t("auth.limited.title")}</p>
-            <p className="mt-0.5 text-muted-foreground">{limited} {t("auth.limited.temporary")}</p>
+            <p className="mt-0.5 text-muted-foreground">
+              {limited} {t("auth.limited.temporary")}
+            </p>
           </div>
         </div>
       )}
@@ -210,12 +235,7 @@ export function LoginScreen({ next }: { next?: string }) {
           {caps.truecaller && (
             <TruecallerButton onClick={withTruecaller} loading={busy === "truecaller"} />
           )}
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => setStep("email")}
-            className="w-full"
-          >
+          <Button type="button" variant="ghost" onClick={() => setStep("email")} className="w-full">
             <Mail className="h-4 w-4" /> {t("auth.continueEmail")}
           </Button>
         </div>
@@ -235,7 +255,9 @@ export function LoginScreen({ next }: { next?: string }) {
           <form onSubmit={submitEmail} className="mt-6 space-y-3">
             {mode === "signup" && (
               <div className="space-y-1.5">
-                <Label htmlFor="auth-name" className="text-sm">{t("auth.fullName")}</Label>
+                <Label htmlFor="auth-name" className="text-sm">
+                  {t("auth.fullName")}
+                </Label>
                 <Input
                   id="auth-name"
                   value={fullName}
@@ -264,7 +286,6 @@ export function LoginScreen({ next }: { next?: string }) {
                 <Lock className="h-4 w-4 text-primary" /> {t("auth.password")}
               </Label>
               <PasswordInput
-                
                 id="auth-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -274,11 +295,7 @@ export function LoginScreen({ next }: { next?: string }) {
                 required
               />
             </div>
-            <Button
-              type="submit"
-              disabled={busy === "email"}
-              className="w-full"
-            >
+            <Button type="submit" disabled={busy === "email"} className="w-full">
               {busy === "email" && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
               {mode === "signin" ? t("auth.signIn") : t("auth.createAccount")}
             </Button>
@@ -307,8 +324,14 @@ export function LoginScreen({ next }: { next?: string }) {
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-muted-foreground">
         By continuing you confirm you are 18 or older and agree to the{" "}
-        <Link to="/terms" className="underline underline-offset-2">{t("auth.terms")}</Link> and{" "}
-        <Link to="/privacy" className="underline underline-offset-2">{t("auth.privacy")}</Link>. Children are added by a parent as family members.
+        <Link to="/terms" className="underline underline-offset-2">
+          {t("auth.terms")}
+        </Link>{" "}
+        and{" "}
+        <Link to="/privacy" className="underline underline-offset-2">
+          {t("auth.privacy")}
+        </Link>
+        . Children are added by a parent as family members.
       </p>
     </AuthShell>
   );

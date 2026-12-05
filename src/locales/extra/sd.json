@@ -5682,5 +5682,11 @@
   "ln.sh.save": "شفٽ محفوظ ڪريو",
   "ln.sh.saved": "شفٽ محفوظ ٿي وئي",
   "ln.sh.approved": "چوڪيدار منظور ٿي ويو",
-  "ln.sh.rejected": "درخواست رد ڪئي وئي"
+  "ln.sh.rejected": "درخواست رد ڪئي وئي",
+  "op.sec_people": "ماڻهو",
+  "op.sec_upkeep": "سنڀال",
+  "op.sec_purchases_reports": "خريداري ۽ رپورٽون",
+  "op.sec_staff": "اسٽاف",
+  "op.sec_maintenance": "مينٽيننس",
+  "op.sec_purchases": "خريداري"
 }

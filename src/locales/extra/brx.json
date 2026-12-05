@@ -5682,5 +5682,11 @@
   "ln.sh.save": "सिफ्ट सेभ खालाम",
   "ln.sh.saved": "सिफ्ट सेभ जाबाय",
   "ln.sh.approved": "सुरक्षाकर्मीखौ अनुमोदन होबाय",
-  "ln.sh.rejected": "बिनतिखौ नागारबाय"
+  "ln.sh.rejected": "बिनतिखौ नागारबाय",
+  "op.sec_people": "मानसिफोर",
+  "op.sec_upkeep": "सम्रायनाय",
+  "op.sec_purchases_reports": "बायनाय आरो रिपोर्टफोर",
+  "op.sec_staff": "स्टाफ",
+  "op.sec_maintenance": "मेन्टेनेन्स",
+  "op.sec_purchases": "बायनायफोर"
 }

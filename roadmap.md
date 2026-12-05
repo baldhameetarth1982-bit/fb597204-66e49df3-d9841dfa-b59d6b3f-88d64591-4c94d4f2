@@ -89,3 +89,5 @@ Stage 3C/3D runtime verification paused by owner.
 - [x] Circle layout on Accounting Center, Operations and resident Profile
 - [x] Theme check: one theme-color tag, no duplicate colour variables
 - [ ] Signed-in phone checks of Accounting Center, Operations, Profile — blocked: Lovable Cloud paused (no Cloud credits)
+- [x] Closure pass: single signed-out first screen, safe sign-in return path (re-checked in LoginScreen), Operations labels translated, full test suite + build
+- [ ] Signed-in checks of Google/email/OTP sign-in, session restore, role routing and private-data access — blocked: Lovable Cloud paused

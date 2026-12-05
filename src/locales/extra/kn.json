@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ಶಿಫ್ಟ್ ಉಳಿಸಿ",
   "ln.sh.saved": "ಶಿಫ್ಟ್ ಉಳಿಸಲಾಗಿದೆ",
   "ln.sh.approved": "ಕಾವಲುಗಾರರನ್ನು ಅನುಮೋದಿಸಲಾಗಿದೆ",
-  "ln.sh.rejected": "ವಿನಂತಿಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ"
+  "ln.sh.rejected": "ವಿನಂತಿಯನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
+  "op.sec_people": "ಜನರು",
+  "op.sec_upkeep": "ಪಾಲನೆ",
+  "op.sec_purchases_reports": "ಖರೀದಿಗಳು ಮತ್ತು ವರದಿಗಳು",
+  "op.sec_staff": "ಸಿಬ್ಬಂದಿ",
+  "op.sec_maintenance": "ನಿರ್ವಹಣೆ",
+  "op.sec_purchases": "ಖರೀದಿಗಳು"
 }

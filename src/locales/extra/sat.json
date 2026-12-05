@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ᱥᱤᱯᱷᱴ ᱥᱟᱸᱪᱟᱣ ᱢᱮ",
   "ln.sh.saved": "ᱥᱤᱯᱷᱴ ᱥᱟᱸᱪᱟᱣ ᱮᱱᱟ",
   "ln.sh.approved": "ᱜᱟᱨᱰ ᱢᱚᱧᱡᱩᱨ ᱮᱱᱟ",
-  "ln.sh.rejected": "ᱟᱹᱨᱡᱤ ᱟᱹᱥᱣᱤᱠᱟᱨ ᱮᱱᱟ"
+  "ln.sh.rejected": "ᱟᱹᱨᱡᱤ ᱟᱹᱥᱣᱤᱠᱟᱨ ᱮᱱᱟ",
+  "op.sec_people": "ᱦᱚᱲ",
+  "op.sec_upkeep": "ᱧᱮᱞ ᱥᱟᱢᱵᱲᱟᱣ",
+  "op.sec_purchases_reports": "ᱠᱤᱨᱤᱧ ᱟᱨ ᱨᱤᱯᱚᱨᱴ",
+  "op.sec_staff": "ᱥᱴᱟᱯᱷ",
+  "op.sec_maintenance": "ᱢᱮᱱᱴᱮᱱᱟᱱᱥ",
+  "op.sec_purchases": "ᱠᱤᱨᱤᱧ"
 }

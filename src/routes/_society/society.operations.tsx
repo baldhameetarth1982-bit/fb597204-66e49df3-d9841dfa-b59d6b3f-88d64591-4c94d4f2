@@ -5,14 +5,23 @@ import { ShortcutGroups, type ShortcutGroup } from "@/components/shared/Shortcut
 import { PurchasesTab } from "@/features/procurement/procurement";
 import { MaintenanceScheduleTab } from "@/components/operations/MaintenanceScheduleTab";
 import { HelpdeskReportsTab } from "@/components/operations/HelpdeskReportsTab";
-import { StaffTab, VendorsTab, AssetsTab, InventoryTab } from "@/components/operations/OperationsTabs";
+import {
+  StaffTab,
+  VendorsTab,
+  AssetsTab,
+  InventoryTab,
+} from "@/components/operations/OperationsTabs";
 import { tu } from "@/lib/i18n";
 
 export const Route = createFileRoute("/_society/society/operations")({
   head: () => ({
     meta: [
       { title: "Operations — SociyoHub" },
-      { name: "description", content: "Society staff, vendors and contracts, assets with service history, inventory, purchase requests, vendor ratings and helpdesk reports." },
+      {
+        name: "description",
+        content:
+          "Society staff, vendors and contracts, assets with service history, inventory, purchase requests, vendor ratings and helpdesk reports.",
+      },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -21,14 +30,44 @@ export const Route = createFileRoute("/_society/society/operations")({
   component: OperationsPage,
 });
 
-const TAB_KEYS = ["staff", "vendors", "maintenance", "assets", "inventory", "purchases", "reports"] as const;
+const TAB_KEYS = [
+  "staff",
+  "vendors",
+  "maintenance",
+  "assets",
+  "inventory",
+  "purchases",
+  "reports",
+] as const;
 type Tab = (typeof TAB_KEYS)[number];
 
-// Circular section picker: each circle opens that section below (kept in the URL).
-const SECTIONS: { title: string; items: [Tab, string, ShortcutGroup["shortcuts"][number]["icon"]][] }[] = [
-  { title: "People", items: [["staff", "Staff", Users], ["vendors", "Vendors", Truck]] },
-  { title: "Upkeep", items: [["maintenance", "Maintenance", CalendarClock], ["assets", "Assets", Package], ["inventory", "Inventory", Boxes]] },
-  { title: "Purchases & reports", items: [["purchases", "Purchases", ShoppingCart], ["reports", "Reports", BarChart3]] },
+// Circular section picker: each circle opens that section below (kept in the URL). Titles/labels are i18n keys.
+const SECTIONS: {
+  title: string;
+  items: [Tab, string, ShortcutGroup["shortcuts"][number]["icon"]][];
+}[] = [
+  {
+    title: "op.sec_people",
+    items: [
+      ["staff", "op.sec_staff", Users],
+      ["vendors", "exp.vendors", Truck],
+    ],
+  },
+  {
+    title: "op.sec_upkeep",
+    items: [
+      ["maintenance", "op.sec_maintenance", CalendarClock],
+      ["assets", "op.assets", Package],
+      ["inventory", "op.inventory", Boxes],
+    ],
+  },
+  {
+    title: "op.sec_purchases_reports",
+    items: [
+      ["purchases", "op.sec_purchases", ShoppingCart],
+      ["reports", "nav.reports", BarChart3],
+    ],
+  },
 ];
 
 function OperationsPage() {
@@ -36,12 +75,19 @@ function OperationsPage() {
   const groups: ShortcutGroup[] = SECTIONS.map((g) => ({
     title: g.title,
     shortcuts: g.items.map(([key, label, icon]) => ({
-      to: "/society/operations", label, icon, search: { tab: key }, active: tab === key,
+      to: "/society/operations",
+      label,
+      icon,
+      search: { tab: key },
+      active: tab === key,
     })),
   }));
   return (
     <PageShell>
-      <PageHeader title={tu("nav.operations")} description={tu("op.staff_vendors_assets_and_stock")} />
+      <PageHeader
+        title={tu("nav.operations")}
+        description={tu("op.staff_vendors_assets_and_stock")}
+      />
       <nav aria-label={tu("op.operations_sections")} className="mb-6">
         <ShortcutGroups groups={groups} upgradeTo="/society/subscription" />
       </nav>

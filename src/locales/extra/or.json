@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ଶିଫ୍ଟ ସେଭ୍ କରନ୍ତୁ",
   "ln.sh.saved": "ଶିଫ୍ଟ ସେଭ୍ ହେଲା",
   "ln.sh.approved": "ପ୍ରହରୀ ଅନୁମୋଦିତ",
-  "ln.sh.rejected": "ଅନୁରୋଧ ଅଗ୍ରାହ୍ୟ କରାଗଲା"
+  "ln.sh.rejected": "ଅନୁରୋଧ ଅଗ୍ରାହ୍ୟ କରାଗଲା",
+  "op.sec_people": "ଲୋକମାନେ",
+  "op.sec_upkeep": "ଯତ୍ନ",
+  "op.sec_purchases_reports": "କ୍ରୟ ଓ ରିପୋର୍ଟ",
+  "op.sec_staff": "ଷ୍ଟାଫ୍",
+  "op.sec_maintenance": "ରକ୍ଷଣାବେକ୍ଷଣ",
+  "op.sec_purchases": "କ୍ରୟ"
 }

@@ -5682,5 +5682,11 @@
   "ln.sh.save": "شِفٹ محفوظ کٔرِو",
   "ln.sh.saved": "شِفٹ آو محفوظ کرنہٕ",
   "ln.sh.approved": "گارڈ آو منظوٗر کرنہٕ",
-  "ln.sh.rejected": "درخاست آیہٕ رد کرنہٕ"
+  "ln.sh.rejected": "درخاست آیہٕ رد کرنہٕ",
+  "op.sec_people": "لُکھ",
+  "op.sec_upkeep": "دیکھ ریکھ",
+  "op.sec_purchases_reports": "خرید تہٕ رپورٹس",
+  "op.sec_staff": "اسٹاف",
+  "op.sec_maintenance": "مینٹیننس",
+  "op.sec_purchases": "خرید"
 }

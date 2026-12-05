@@ -5682,5 +5682,11 @@
   "ln.sh.save": "शिफ्ट जतन करा",
   "ln.sh.saved": "शिफ्ट जतन झाली",
   "ln.sh.approved": "रक्षक मंजूर झाला",
-  "ln.sh.rejected": "विनंती नामंजूर झाली"
+  "ln.sh.rejected": "विनंती नामंजूर झाली",
+  "op.sec_people": "लोक",
+  "op.sec_upkeep": "निगा",
+  "op.sec_purchases_reports": "खरेदी आणि रिपोर्ट्स",
+  "op.sec_staff": "स्टाफ",
+  "op.sec_maintenance": "देखभाल",
+  "op.sec_purchases": "खरेदी"
 }

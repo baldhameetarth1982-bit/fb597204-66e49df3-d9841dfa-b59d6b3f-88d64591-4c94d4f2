@@ -5682,5 +5682,11 @@
   "ln.sh.save": "शिफ्ट सहेजू",
   "ln.sh.saved": "शिफ्ट सहेजायल गेल",
   "ln.sh.approved": "गार्ड स्वीकृत भेल",
-  "ln.sh.rejected": "अनुरोध अस्वीकृत भेल"
+  "ln.sh.rejected": "अनुरोध अस्वीकृत भेल",
+  "op.sec_people": "लोक",
+  "op.sec_upkeep": "देखरेख",
+  "op.sec_purchases_reports": "खरीद आ रिपोर्ट",
+  "op.sec_staff": "स्टाफ",
+  "op.sec_maintenance": "रखरखाव",
+  "op.sec_purchases": "खरीद"
 }

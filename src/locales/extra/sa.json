@@ -5682,5 +5682,11 @@
   "ln.sh.save": "पालिं रक्षतु",
   "ln.sh.saved": "पालिः रक्षिता",
   "ln.sh.approved": "रक्षकः अनुमोदितः",
-  "ln.sh.rejected": "अभ्यर्थना निरस्ता"
+  "ln.sh.rejected": "अभ्यर्थना निरस्ता",
+  "op.sec_people": "जनाः",
+  "op.sec_upkeep": "पालनम्",
+  "op.sec_purchases_reports": "क्रयः प्रतिवेदनानि च",
+  "op.sec_staff": "कर्मचारिणः",
+  "op.sec_maintenance": "रक्षणम्",
+  "op.sec_purchases": "क्रयः"
 }

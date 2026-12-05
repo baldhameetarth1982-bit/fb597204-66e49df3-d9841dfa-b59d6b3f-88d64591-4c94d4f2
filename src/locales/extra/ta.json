@@ -5682,5 +5682,11 @@
   "ln.sh.save": "ஷிப்டை சேமி",
   "ln.sh.saved": "ஷிப்ட் சேமிக்கப்பட்டது",
   "ln.sh.approved": "காவலர் அங்கீகரிக்கப்பட்டார்",
-  "ln.sh.rejected": "கோரிக்கை நிராகரிக்கப்பட்டது"
+  "ln.sh.rejected": "கோரிக்கை நிராகரிக்கப்பட்டது",
+  "op.sec_people": "நபர்கள்",
+  "op.sec_upkeep": "பேணுதல்",
+  "op.sec_purchases_reports": "கொள்முதல் மற்றும் அறிக்கைகள்",
+  "op.sec_staff": "பணியாளர்கள்",
+  "op.sec_maintenance": "பராமரிப்பு",
+  "op.sec_purchases": "கொள்முதல்"
 }

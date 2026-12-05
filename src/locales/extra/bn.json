@@ -5682,5 +5682,11 @@
   "ln.sh.save": "শিফট সেভ করুন",
   "ln.sh.saved": "শিফট সেভ করা হয়েছে",
   "ln.sh.approved": "রক্ষী অনুমোদিত",
-  "ln.sh.rejected": "অনুরোধ প্রত্যাখ্যাত"
+  "ln.sh.rejected": "অনুরোধ প্রত্যাখ্যাত",
+  "op.sec_people": "লোকজন",
+  "op.sec_upkeep": "দেখভাল",
+  "op.sec_purchases_reports": "ক্রয় ও রিপোর্ট",
+  "op.sec_staff": "স্টাফ",
+  "op.sec_maintenance": "রক্ষণাবেক্ষণ",
+  "op.sec_purchases": "ক্রয়"
 }

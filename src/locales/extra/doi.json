@@ -5682,5 +5682,11 @@
   "ln.sh.save": "शिफ्ट सेव करो",
   "ln.sh.saved": "शिफ्ट सेव होई गेई",
   "ln.sh.approved": "गार्ड मंजूर कीता गेआ",
-  "ln.sh.rejected": "अर्जी अस्वीकार कीती गेई"
+  "ln.sh.rejected": "अर्जी अस्वीकार कीती गेई",
+  "op.sec_people": "लोक",
+  "op.sec_upkeep": "देखभाल",
+  "op.sec_purchases_reports": "खरीद ते रिपोर्ट",
+  "op.sec_staff": "स्टाफ",
+  "op.sec_maintenance": "रखरखाव",
+  "op.sec_purchases": "खरीद"
 }

@@ -2,23 +2,20 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Building2, Home, Car, Users, UserCheck, ShieldCheck, MessageSquare,
   Receipt, Wallet, BarChart3, TrendingDown, BookOpen,
-  Settings2, UsersRound, Activity, LifeBuoy, Sparkles, KeyRound, Building, Lock,
+  Settings2, UsersRound, Activity, LifeBuoy, Sparkles, KeyRound, Building,
   LayoutGrid, Compass, FileCheck2, Trophy, Palette, CalendarDays, Gavel,
   Wrench, Siren, Store,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Badge } from "@/components/ui/badge";
 import { MobileHero } from "@/components/shared/MobileHero";
-import { SectionCard } from "@/components/shared/SectionCard";
-import { useFeatureAccess } from "@/hooks/useFeatureAccess";
-import { FEATURE_MIN_PLAN, PLAN_LABELS, type FeatureKey } from "@/lib/plan-features";
+import { ShortcutGroups, type Shortcut } from "@/components/shared/ShortcutGroups";
 
 export const Route = createFileRoute("/_society/society/more")({
   head: () => ({ meta: [{ title: "More — SociyoHub" }] }),
   component: MoreDirectory,
 });
 
-type Tile = { to: string; label: string; icon: any; feature?: FeatureKey };
+type Tile = Shortcut;
 
 const DISCOVER: Tile[] = [
   { to: "/society/features", label: "mod.featureDirectory", icon: Compass },
@@ -87,37 +84,6 @@ const OTHER: Tile[] = [
   { to: "/support", label: "settings.help", icon: LifeBuoy },
 ];
 
-function TileGrid({ tiles }: { tiles: Tile[] }) {
-  const { hasFeature } = useFeatureAccess();
-  const { t: tr } = useTranslation();
-  return (
-    <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-      {tiles.map((t) => {
-        const locked = t.feature ? !hasFeature(t.feature) : false;
-        const required = t.feature ? FEATURE_MIN_PLAN[t.feature] : null;
-        return (
-          <Link
-            key={t.to}
-            to={locked ? "/society/subscription" : (t.to as any)}
-            className="group relative rounded-2xl border bg-card hover:bg-primary/5 hover:border-primary/40 active:scale-[0.98] transition p-3 flex flex-col items-center justify-center gap-1.5 text-center min-h-[96px]"
-          >
-            <div className={`h-10 w-10 rounded-2xl grid place-items-center ${locked ? "bg-muted text-muted-foreground" : "bg-primary/10 text-primary"}`}>
-              <t.icon className="h-4.5 w-4.5" />
-            </div>
-            <span className="text-[11px] sm:text-xs font-medium leading-tight w-full px-1 break-words hyphens-auto">{tr(t.label)}</span>
-            {locked && required && (
-              <Badge variant="secondary" className="absolute top-1.5 right-1.5 rounded-full px-1.5 h-4 text-[9px] gap-0.5">
-                <Lock className="h-2.5 w-2.5" />
-                {PLAN_LABELS[required]}
-              </Badge>
-            )}
-          </Link>
-        );
-      })}
-    </div>
-  );
-}
-
 function MoreDirectory() {
   const { t } = useTranslation();
   return (
@@ -129,25 +95,18 @@ function MoreDirectory() {
         icon={LayoutGrid}
         variant="teal"
       />
-      <div className="px-4 pt-4 space-y-4">
-        <SectionCard title={t("more.discover")} description={t("more.discoverDesc")}>
-          <TileGrid tiles={DISCOVER} />
-        </SectionCard>
-        <SectionCard title={t("more.management")} description={t("more.modules", { count: MANAGEMENT.length })}>
-          <TileGrid tiles={MANAGEMENT} />
-        </SectionCard>
-        <SectionCard title={t("more.finance")} description={t("more.modules", { count: FINANCE.length })}>
-          <TileGrid tiles={FINANCE} />
-        </SectionCard>
-        <SectionCard title={t("nav.group.community")} description={t("more.modules", { count: COMMUNITY.length })}>
-          <TileGrid tiles={COMMUNITY} />
-        </SectionCard>
-        <SectionCard title={t("more.certificates")} description={t("more.modules", { count: CERTIFICATES.length })}>
-          <TileGrid tiles={CERTIFICATES} />
-        </SectionCard>
-        <SectionCard title={t("vch.kind.other")} description={t("more.modules", { count: OTHER.length })}>
-          <TileGrid tiles={OTHER} />
-        </SectionCard>
+      <div className="mx-auto max-w-xl px-4 pt-5">
+        <ShortcutGroups
+          upgradeTo="/society/subscription"
+          groups={[
+            { title: "more.discover", shortcuts: DISCOVER },
+            { title: "more.management", shortcuts: MANAGEMENT },
+            { title: "more.finance", shortcuts: FINANCE },
+            { title: "nav.group.community", shortcuts: COMMUNITY },
+            { title: "more.certificates", shortcuts: CERTIFICATES },
+            { title: "vch.kind.other", shortcuts: OTHER },
+          ]}
+        />
       </div>
     </div>
   );

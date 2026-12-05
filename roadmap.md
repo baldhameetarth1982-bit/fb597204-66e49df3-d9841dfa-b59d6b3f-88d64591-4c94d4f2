@@ -77,3 +77,8 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] SociyoHub marketplace categories, vendor registration and configurable commissions — approved; waits for preceding closure and active Cloud; real fulfilment/payment terms must be configured, not invented.
 - [ ] QR self-service visitors, official invitation delivery, device eligibility and one-hour guard visibility — approved; waits for preceding closure, active Cloud, messaging provider/device provisioning.
 - [ ] Paid resident privacy controls and Advanced/Premium admin display controls — approved; waits for preceding closure and active Cloud; preserve mandatory security protections on Free.
+
+## Owner master file — Dec 5: page structure
+- [x] Shared grouped circular-icon layout (3 per row) — committee More page switched to it
+- [ ] Move other module landing pages to the same layout, one module at a time
+- [ ] Colours (navy/teal vs white/light-blue) and visitor device price — waiting on owner's answer

@@ -18,6 +18,7 @@ RLS, plan-gate, Razorpay, KYC RPCs, audit_log, multi-tenant isolation triggers a
 - [Build mode](mem://preferences/build-mode) — Autonomous feature completion rules, UI bar, what not to spend prompts on
 
 ## Memories
+- [Module page structure](mem://design/page-structure) — intro on top, grouped circular icons 3 per row; no dead buttons
 - [Testing account](mem://constraints/testing-account) — demo login only; check JWT sub before saves
 - [Pricing](mem://features/pricing) — per-flat plans, feature mapping per plan, ad rules
 - [Phase Roadmap](mem://roadmap) — Six-phase rebuild plan (nav shell → auth/onboarding → setup wizard → billing → accounting → visitors)

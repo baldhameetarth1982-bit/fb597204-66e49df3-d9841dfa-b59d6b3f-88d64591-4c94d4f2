@@ -41,10 +41,12 @@ import { Route as ApiSupportChatRouteImport } from './routes/api/support-chat'
 import { Route as AssetTokenRouteImport } from './routes/asset.$token'
 import { Route as CheckoutPlanIdRouteImport } from './routes/checkout.$planId'
 import { Route as OnboardingIndexRouteImport } from './routes/onboarding.index'
+import { Route as OnboardingCartRouteImport } from './routes/onboarding.cart'
 import { Route as OnboardingChoosePlanRouteImport } from './routes/onboarding.choose-plan'
 import { Route as OnboardingCreateRouteImport } from './routes/onboarding.create'
 import { Route as OnboardingGuardRouteImport } from './routes/onboarding.guard'
 import { Route as OnboardingJoinRouteImport } from './routes/onboarding.join'
+import { Route as OnboardingMarketplaceRouteImport } from './routes/onboarding.marketplace'
 import { Route as OnboardingPendingRouteImport } from './routes/onboarding.pending'
 import { Route as OnboardingPlanRouteImport } from './routes/onboarding.plan'
 import { Route as QTokenRouteImport } from './routes/q.$token'
@@ -58,6 +60,7 @@ import { Route as AdminAdminAuditRouteImport } from './routes/_admin/admin.audit
 import { Route as AdminAdminBackupsRouteImport } from './routes/_admin/admin.backups'
 import { Route as AdminAdminBiRouteImport } from './routes/_admin/admin.bi'
 import { Route as AdminAdminBrandingRouteImport } from './routes/_admin/admin.branding'
+import { Route as AdminAdminCatalogRouteImport } from './routes/_admin/admin.catalog'
 import { Route as AdminAdminCostsRouteImport } from './routes/_admin/admin.costs'
 import { Route as AdminAdminCustomPlansRouteImport } from './routes/_admin/admin.custom-plans'
 import { Route as AdminAdminDashboardRouteImport } from './routes/_admin/admin.dashboard'
@@ -385,6 +388,11 @@ const OnboardingIndexRoute = OnboardingIndexRouteImport.update({
   path: '/',
   getParentRoute: () => OnboardingRoute,
 } as any)
+const OnboardingCartRoute = OnboardingCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => OnboardingRoute,
+} as any)
 const OnboardingChoosePlanRoute = OnboardingChoosePlanRouteImport.update({
   id: '/choose-plan',
   path: '/choose-plan',
@@ -403,6 +411,11 @@ const OnboardingGuardRoute = OnboardingGuardRouteImport.update({
 const OnboardingJoinRoute = OnboardingJoinRouteImport.update({
   id: '/join',
   path: '/join',
+  getParentRoute: () => OnboardingRoute,
+} as any)
+const OnboardingMarketplaceRoute = OnboardingMarketplaceRouteImport.update({
+  id: '/marketplace',
+  path: '/marketplace',
   getParentRoute: () => OnboardingRoute,
 } as any)
 const OnboardingPendingRoute = OnboardingPendingRouteImport.update({
@@ -469,6 +482,11 @@ const AdminAdminBiRoute = AdminAdminBiRouteImport.update({
 const AdminAdminBrandingRoute = AdminAdminBrandingRouteImport.update({
   id: '/admin/branding',
   path: '/admin/branding',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdminCatalogRoute = AdminAdminCatalogRouteImport.update({
+  id: '/admin/catalog',
+  path: '/admin/catalog',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAdminCostsRoute = AdminAdminCostsRouteImport.update({
@@ -1381,10 +1399,12 @@ export interface FileRoutesByFullPath {
   '/api/support-chat': typeof ApiSupportChatRoute
   '/asset/$token': typeof AssetTokenRoute
   '/checkout/$planId': typeof CheckoutPlanIdRoute
+  '/onboarding/cart': typeof OnboardingCartRoute
   '/onboarding/choose-plan': typeof OnboardingChoosePlanRoute
   '/onboarding/create': typeof OnboardingCreateRoute
   '/onboarding/guard': typeof OnboardingGuardRoute
   '/onboarding/join': typeof OnboardingJoinRoute
+  '/onboarding/marketplace': typeof OnboardingMarketplaceRoute
   '/onboarding/pending': typeof OnboardingPendingRoute
   '/onboarding/plan': typeof OnboardingPlanRoute
   '/q/$token': typeof QTokenRoute
@@ -1399,6 +1419,7 @@ export interface FileRoutesByFullPath {
   '/admin/backups': typeof AdminAdminBackupsRoute
   '/admin/bi': typeof AdminAdminBiRoute
   '/admin/branding': typeof AdminAdminBrandingRoute
+  '/admin/catalog': typeof AdminAdminCatalogRoute
   '/admin/costs': typeof AdminAdminCostsRoute
   '/admin/custom-plans': typeof AdminAdminCustomPlansRoute
   '/admin/dashboard': typeof AdminAdminDashboardRoute
@@ -1594,10 +1615,12 @@ export interface FileRoutesByTo {
   '/api/support-chat': typeof ApiSupportChatRoute
   '/asset/$token': typeof AssetTokenRoute
   '/checkout/$planId': typeof CheckoutPlanIdRoute
+  '/onboarding/cart': typeof OnboardingCartRoute
   '/onboarding/choose-plan': typeof OnboardingChoosePlanRoute
   '/onboarding/create': typeof OnboardingCreateRoute
   '/onboarding/guard': typeof OnboardingGuardRoute
   '/onboarding/join': typeof OnboardingJoinRoute
+  '/onboarding/marketplace': typeof OnboardingMarketplaceRoute
   '/onboarding/pending': typeof OnboardingPendingRoute
   '/onboarding/plan': typeof OnboardingPlanRoute
   '/q/$token': typeof QTokenRoute
@@ -1612,6 +1635,7 @@ export interface FileRoutesByTo {
   '/admin/backups': typeof AdminAdminBackupsRoute
   '/admin/bi': typeof AdminAdminBiRoute
   '/admin/branding': typeof AdminAdminBrandingRoute
+  '/admin/catalog': typeof AdminAdminCatalogRoute
   '/admin/costs': typeof AdminAdminCostsRoute
   '/admin/custom-plans': typeof AdminAdminCustomPlansRoute
   '/admin/dashboard': typeof AdminAdminDashboardRoute
@@ -1813,10 +1837,12 @@ export interface FileRoutesById {
   '/api/support-chat': typeof ApiSupportChatRoute
   '/asset/$token': typeof AssetTokenRoute
   '/checkout/$planId': typeof CheckoutPlanIdRoute
+  '/onboarding/cart': typeof OnboardingCartRoute
   '/onboarding/choose-plan': typeof OnboardingChoosePlanRoute
   '/onboarding/create': typeof OnboardingCreateRoute
   '/onboarding/guard': typeof OnboardingGuardRoute
   '/onboarding/join': typeof OnboardingJoinRoute
+  '/onboarding/marketplace': typeof OnboardingMarketplaceRoute
   '/onboarding/pending': typeof OnboardingPendingRoute
   '/onboarding/plan': typeof OnboardingPlanRoute
   '/q/$token': typeof QTokenRoute
@@ -1831,6 +1857,7 @@ export interface FileRoutesById {
   '/_admin/admin/backups': typeof AdminAdminBackupsRoute
   '/_admin/admin/bi': typeof AdminAdminBiRoute
   '/_admin/admin/branding': typeof AdminAdminBrandingRoute
+  '/_admin/admin/catalog': typeof AdminAdminCatalogRoute
   '/_admin/admin/costs': typeof AdminAdminCostsRoute
   '/_admin/admin/custom-plans': typeof AdminAdminCustomPlansRoute
   '/_admin/admin/dashboard': typeof AdminAdminDashboardRoute
@@ -2029,10 +2056,12 @@ export interface FileRouteTypes {
     | '/api/support-chat'
     | '/asset/$token'
     | '/checkout/$planId'
+    | '/onboarding/cart'
     | '/onboarding/choose-plan'
     | '/onboarding/create'
     | '/onboarding/guard'
     | '/onboarding/join'
+    | '/onboarding/marketplace'
     | '/onboarding/pending'
     | '/onboarding/plan'
     | '/q/$token'
@@ -2047,6 +2076,7 @@ export interface FileRouteTypes {
     | '/admin/backups'
     | '/admin/bi'
     | '/admin/branding'
+    | '/admin/catalog'
     | '/admin/costs'
     | '/admin/custom-plans'
     | '/admin/dashboard'
@@ -2242,10 +2272,12 @@ export interface FileRouteTypes {
     | '/api/support-chat'
     | '/asset/$token'
     | '/checkout/$planId'
+    | '/onboarding/cart'
     | '/onboarding/choose-plan'
     | '/onboarding/create'
     | '/onboarding/guard'
     | '/onboarding/join'
+    | '/onboarding/marketplace'
     | '/onboarding/pending'
     | '/onboarding/plan'
     | '/q/$token'
@@ -2260,6 +2292,7 @@ export interface FileRouteTypes {
     | '/admin/backups'
     | '/admin/bi'
     | '/admin/branding'
+    | '/admin/catalog'
     | '/admin/costs'
     | '/admin/custom-plans'
     | '/admin/dashboard'
@@ -2460,10 +2493,12 @@ export interface FileRouteTypes {
     | '/api/support-chat'
     | '/asset/$token'
     | '/checkout/$planId'
+    | '/onboarding/cart'
     | '/onboarding/choose-plan'
     | '/onboarding/create'
     | '/onboarding/guard'
     | '/onboarding/join'
+    | '/onboarding/marketplace'
     | '/onboarding/pending'
     | '/onboarding/plan'
     | '/q/$token'
@@ -2478,6 +2513,7 @@ export interface FileRouteTypes {
     | '/_admin/admin/backups'
     | '/_admin/admin/bi'
     | '/_admin/admin/branding'
+    | '/_admin/admin/catalog'
     | '/_admin/admin/costs'
     | '/_admin/admin/custom-plans'
     | '/_admin/admin/dashboard'
@@ -2918,6 +2954,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingIndexRouteImport
       parentRoute: typeof OnboardingRoute
     }
+    '/onboarding/cart': {
+      id: '/onboarding/cart'
+      path: '/cart'
+      fullPath: '/onboarding/cart'
+      preLoaderRoute: typeof OnboardingCartRouteImport
+      parentRoute: typeof OnboardingRoute
+    }
     '/onboarding/choose-plan': {
       id: '/onboarding/choose-plan'
       path: '/choose-plan'
@@ -2944,6 +2987,13 @@ declare module '@tanstack/react-router' {
       path: '/join'
       fullPath: '/onboarding/join'
       preLoaderRoute: typeof OnboardingJoinRouteImport
+      parentRoute: typeof OnboardingRoute
+    }
+    '/onboarding/marketplace': {
+      id: '/onboarding/marketplace'
+      path: '/marketplace'
+      fullPath: '/onboarding/marketplace'
+      preLoaderRoute: typeof OnboardingMarketplaceRouteImport
       parentRoute: typeof OnboardingRoute
     }
     '/onboarding/pending': {
@@ -3035,6 +3085,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/branding'
       fullPath: '/admin/branding'
       preLoaderRoute: typeof AdminAdminBrandingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/admin/catalog': {
+      id: '/_admin/admin/catalog'
+      path: '/admin/catalog'
+      fullPath: '/admin/catalog'
+      preLoaderRoute: typeof AdminAdminCatalogRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/admin/costs': {
@@ -4218,6 +4275,7 @@ interface AdminRouteChildren {
   AdminAdminBackupsRoute: typeof AdminAdminBackupsRoute
   AdminAdminBiRoute: typeof AdminAdminBiRoute
   AdminAdminBrandingRoute: typeof AdminAdminBrandingRoute
+  AdminAdminCatalogRoute: typeof AdminAdminCatalogRoute
   AdminAdminCostsRoute: typeof AdminAdminCostsRoute
   AdminAdminCustomPlansRoute: typeof AdminAdminCustomPlansRoute
   AdminAdminDashboardRoute: typeof AdminAdminDashboardRoute
@@ -4252,6 +4310,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAdminBackupsRoute: AdminAdminBackupsRoute,
   AdminAdminBiRoute: AdminAdminBiRoute,
   AdminAdminBrandingRoute: AdminAdminBrandingRoute,
+  AdminAdminCatalogRoute: AdminAdminCatalogRoute,
   AdminAdminCostsRoute: AdminAdminCostsRoute,
   AdminAdminCustomPlansRoute: AdminAdminCustomPlansRoute,
   AdminAdminDashboardRoute: AdminAdminDashboardRoute,
@@ -4579,20 +4638,24 @@ const SocietyRouteWithChildren =
   SocietyRoute._addFileChildren(SocietyRouteChildren)
 
 interface OnboardingRouteChildren {
+  OnboardingCartRoute: typeof OnboardingCartRoute
   OnboardingChoosePlanRoute: typeof OnboardingChoosePlanRoute
   OnboardingCreateRoute: typeof OnboardingCreateRoute
   OnboardingGuardRoute: typeof OnboardingGuardRoute
   OnboardingJoinRoute: typeof OnboardingJoinRoute
+  OnboardingMarketplaceRoute: typeof OnboardingMarketplaceRoute
   OnboardingPendingRoute: typeof OnboardingPendingRoute
   OnboardingPlanRoute: typeof OnboardingPlanRoute
   OnboardingIndexRoute: typeof OnboardingIndexRoute
 }
 
 const OnboardingRouteChildren: OnboardingRouteChildren = {
+  OnboardingCartRoute: OnboardingCartRoute,
   OnboardingChoosePlanRoute: OnboardingChoosePlanRoute,
   OnboardingCreateRoute: OnboardingCreateRoute,
   OnboardingGuardRoute: OnboardingGuardRoute,
   OnboardingJoinRoute: OnboardingJoinRoute,
+  OnboardingMarketplaceRoute: OnboardingMarketplaceRoute,
   OnboardingPendingRoute: OnboardingPendingRoute,
   OnboardingPlanRoute: OnboardingPlanRoute,
   OnboardingIndexRoute: OnboardingIndexRoute,

@@ -91,3 +91,12 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] Signed-in phone checks of Accounting Center, Operations, Profile — blocked: Lovable Cloud paused (no Cloud credits)
 - [x] Closure pass: single signed-out first screen, safe sign-in return path (re-checked in LoginScreen), Operations labels translated, full test suite + build
 - [ ] Signed-in checks of Google/email/OTP sign-in, session restore, role routing and private-data access — blocked: Lovable Cloud paused
+
+## Current request — Phase 1 entry and marketplace
+- [ ] Strengthen account-completion protection and onboarding Home/profile navigation.
+- [ ] Make society joining code-first and restore pending/rejected request status without replacing a pending request.
+- [ ] Add a separate Super Admin-managed product catalog and persistent cart; no checkout.
+- [ ] Add Super Admin join-request review after the approval-stage choice is answered.
+- [ ] Preserve the current Pro trial unless the plan-selection choice is answered differently.
+- [ ] Verify responsive Phase 1 screens and run focused auth, join, and catalog security checks.
+- [ ] Reported `src/App.tsx` TypeScript error — blocked because that file is not present in this checkout.

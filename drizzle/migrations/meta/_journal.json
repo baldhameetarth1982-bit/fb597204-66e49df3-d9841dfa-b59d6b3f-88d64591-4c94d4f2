@@ -1814,6 +1814,13 @@
       "when": 1797183730359,
       "tag": "0258_revoke_shop_default_table_writes",
       "breakpoints": true
+    },
+    {
+      "idx": 259,
+      "version": "7",
+      "when": 1797184076941,
+      "tag": "0259_society_admin_only_join_decisions",
+      "breakpoints": true
     }
   ]
 }

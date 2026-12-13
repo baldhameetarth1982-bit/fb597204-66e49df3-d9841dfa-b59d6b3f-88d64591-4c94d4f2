@@ -1,0 +1,1 @@
+CREATE INDEX shop_cart_items_product_id_idx ON public.shop_cart_items (product_id);

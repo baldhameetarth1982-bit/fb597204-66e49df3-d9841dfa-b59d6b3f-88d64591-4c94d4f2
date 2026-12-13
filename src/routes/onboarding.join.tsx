@@ -1,86 +1,91 @@
-import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Navigate, useNavigate } from "@tanstack/react-router";
 import { userMessage } from "@/lib/user-error";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowLeft, Search, Loader2, CheckCircle2, Building2, DoorOpen, User, Key, KeyRound,
+  ArrowLeft, Loader2, CheckCircle2, DoorOpen, User, Key, KeyRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { OnboardingStepper } from "@/components/system/OnboardingStepper";
-import { searchSocietiesPublic, getJoinStructure, submitJoinRequestForUnit, type JoinStructure } from "@/lib/onboarding.functions";
+import { getJoinStructure, getMyJoinRequestStatus, joinRequestQueryKey, submitJoinRequestForUnit, type JoinStructure } from "@/lib/onboarding.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { tu } from "@/lib/i18n";
 import { guardShiftError } from "@/lib/guard-shift";
 
 export const Route = createFileRoute("/onboarding/join")({
-  head: () => ({ meta: [{ title: "Join society — SociyoHub" }] }),
+  head: () => ({ meta: [
+    { title: "Join a Society — SociyoHub" },
+    { name: "description", content: "Join a society using its code and select your building and home." },
+    { property: "og:title", content: "Join a Society — SociyoHub" },
+    { property: "og:description", content: "Join a society using its code and select your building and home." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex, nofollow" },
+  ] }),
+  validateSearch: (search: Record<string, unknown>) => search.retry === true || search.retry === "1" ? { retry: true } : {},
   component: JoinFlow,
 });
 
-type Society = { id: string; name: string; city: string | null; state: string | null; logo_url: string | null };
-type Step = "search" | "code" | "details" | "submit";
+type Society = { id: string; name: string; city: string | null; state: string | null };
+type Step = "code" | "details" | "submit";
 
 function JoinFlow() {
   const { isLoading, isAuthenticated, profile } = useAuth();
+  const { retry } = Route.useSearch();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  const [step, setStep] = useState<Step>("search");
-  const [q, setQ] = useState("");
-  const [results, setResults] = useState<Society[]>([]);
-  const [searching, setSearching] = useState(false);
+  const [step, setStep] = useState<Step>("code");
   const [society, setSociety] = useState<Society | null>(null);
 
   const [code, setCode] = useState("");
   const [codeBusy, setCodeBusy] = useState(false);
 
   const [fullName, setFullName] = useState("");
-  const [flatNumber, setFlatNumber] = useState("");
   const [role, setRole] = useState<"owner" | "tenant" | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [structure, setStructure] = useState<JoinStructure | null>(null);
+  const [structureBusy, setStructureBusy] = useState(false);
+  const [structureError, setStructureError] = useState<string | null>(null);
   const [blockId, setBlockId] = useState<string | null>(null);
   const [unitId, setUnitId] = useState<string | null>(null);
-  const hasUnits = !!structure && structure.units.length > 0;
-  const usesBlocks = hasUnits && structure!.blocks.length > 0;
-  const visibleUnits = hasUnits ? structure!.units.filter((u) => (usesBlocks ? u.block_id === blockId : true)) : [];
-  const selectedUnit = hasUnits ? structure!.units.find((u) => u.id === unitId) ?? null : null;
-  const selectedBlock = usesBlocks ? structure!.blocks.find((b) => b.id === blockId) ?? null : null;
-  const unitLabel = selectedUnit ? (selectedBlock ? `${selectedBlock.name} - ${selectedUnit.label}` : selectedUnit.label) : flatNumber;
-  const unitReady = hasUnits ? !!selectedUnit : !!flatNumber.trim();
+  const units = structure?.units ?? [];
+  const blocks = structure?.blocks ?? [];
+  const hasUnits = units.length > 0;
+  const usesBlocks = hasUnits && blocks.length > 0;
+  const visibleUnits = units.filter((unit) => (usesBlocks ? unit.block_id === blockId : true));
+  const selectedUnit = units.find((unit) => unit.id === unitId) ?? null;
+  const selectedBlock = blocks.find((block) => block.id === blockId) ?? null;
+  const unitLabel = selectedUnit ? (selectedBlock ? `${selectedBlock.name} - ${selectedUnit.label}` : selectedUnit.label) : "";
+  const unitReady = !!selectedUnit;
 
-  const verifiedPhone = useMemo(() => profile?.phone ?? "", [profile?.phone]);
+  const verifiedPhoneQuery = useQuery({
+    queryKey: ["verified-phone", profile?.id],
+    enabled: !!profile?.id,
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      if (!profile?.id) return null;
+      const { data, error } = await supabase.from("phone_verifications").select("phone").eq("user_id", profile.id).maybeSingle();
+      if (error) throw new Error("Could not load your verified phone number.");
+      return data?.phone ?? null;
+    },
+  });
+  const verifiedPhone = verifiedPhoneQuery.data ?? "";
+
+  const existingRequest = useQuery({
+    queryKey: joinRequestQueryKey(profile?.id),
+    enabled: isAuthenticated && !!profile?.id && !profile?.society_id,
+    queryFn: getMyJoinRequestStatus,
+  });
 
   useEffect(() => {
     if (profile?.full_name && !fullName) setFullName(profile.full_name);
   }, [profile?.full_name, fullName]);
-
-  useEffect(() => {
-    if (q.trim().length < 2) {
-      setResults([]);
-      return;
-    }
-    let cancelled = false;
-    setSearching(true);
-    const t = setTimeout(async () => {
-      try {
-        const list = await searchSocietiesPublic(q.trim());
-        if (!cancelled) setResults(list);
-      } catch (e: any) {
-        if (!cancelled) toast.error(userMessage(e));
-      } finally {
-        if (!cancelled) setSearching(false);
-      }
-    }, 250);
-    return () => {
-      cancelled = true;
-      clearTimeout(t);
-    };
-  }, [q]);
 
   if (isLoading) {
     return (
@@ -91,11 +96,27 @@ function JoinFlow() {
   }
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (profile?.society_id) return <Navigate to="/app/dashboard" replace />;
+  if (existingRequest.isLoading) {
+    return <div className="min-h-[60vh] grid place-items-center text-muted-foreground"><Loader2 className="h-6 w-6 animate-spin" /></div>;
+  }
+  if (existingRequest.isError) {
+    return (
+      <div className="mx-auto max-w-md space-y-4 px-5 py-10 text-center">
+        <p role="alert" className="text-sm text-muted-foreground">Your existing request could not be checked.</p>
+        <Button className="min-h-11 w-full" variant="outline" onClick={() => void existingRequest.refetch()}>Retry</Button>
+      </div>
+    );
+  }
+  if (existingRequest.data && ["pending", "approved"].includes(existingRequest.data.status)) {
+    return <Navigate to="/onboarding/pending" replace />;
+  }
+  if (existingRequest.data?.status === "rejected" && !retry) {
+    return <Navigate to="/onboarding/pending" replace />;
+  }
 
-  const stepIndex = { search: 1, code: 2, details: 3, submit: 4 }[step];
+  const stepIndex = { code: 1, details: 2, submit: 3 }[step];
 
   async function verifyCode() {
-    if (!society) return;
     const trimmed = code.trim().toUpperCase();
     if (trimmed.length < 4) {
       toast.error(tu("op.enter_the_society_code"));
@@ -105,13 +126,14 @@ function JoinFlow() {
     try {
       const { data, error } = await supabase.rpc("find_society_by_code", { _code: trimmed });
       if (error) throw new Error(error.message);
-      const match = Array.isArray(data) ? data[0] : data;
-      if (!match || match.id !== society.id) {
+      const match = data?.[0];
+      if (!match) {
         toast.error(tu("op.that_code_doesn_t_match"));
         return;
       }
-      const st = await getJoinStructure(society.id, trimmed);
-      setStructure(st);
+      setSociety({ id: match.id, name: match.name, city: match.city, state: match.state });
+      setStructure(null);
+      setRole(null);
       setBlockId(null);
       setUnitId(null);
       setStep("details");
@@ -119,6 +141,23 @@ function JoinFlow() {
       toast.error(userMessage(e, "Could not verify code"));
     } finally {
       setCodeBusy(false);
+    }
+  }
+
+  async function selectRelationship(nextRole: "owner" | "tenant") {
+    if (!society || structureBusy) return;
+    setRole(nextRole);
+    setStructure(null);
+    setStructureError(null);
+    setBlockId(null);
+    setUnitId(null);
+    setStructureBusy(true);
+    try {
+      setStructure(await getJoinStructure(society.id, code.trim(), nextRole));
+    } catch (error) {
+      setStructureError(userMessage(error, "Could not load available homes."));
+    } finally {
+      setStructureBusy(false);
     }
   }
 
@@ -140,6 +179,7 @@ function JoinFlow() {
         mobile: verifiedPhone || null,
         ownerOrTenant: role,
       });
+      await queryClient.invalidateQueries({ queryKey: joinRequestQueryKey(profile?.id) });
       toast.success(tu("nd.submitted"));
       navigate({ to: "/onboarding/pending" });
     } catch (e: any) {
@@ -151,91 +191,28 @@ function JoinFlow() {
 
   return (
     <div className="px-5 py-5 space-y-5 max-w-md mx-auto">
-      <button
+      <Button
+        variant="ghost"
+        className="min-h-11 px-2 text-muted-foreground"
         onClick={() => {
-          if (step === "search") navigate({ to: "/onboarding", search: {} as any });
-          else if (step === "code") setStep("search");
+          if (step === "code") navigate({ to: "/onboarding", search: {} });
           else if (step === "details") setStep("code");
           else setStep("details");
         }}
-        className="inline-flex items-center text-sm text-muted-foreground"
-      >
-        <ArrowLeft className="h-4 w-4 mr-1" /> {tu("common.back")}
-      </button>
+      ><ArrowLeft className="mr-1 h-4 w-4" />{tu("common.back")}</Button>
 
       <OnboardingStepper
         step={stepIndex}
-        total={4}
-        labels={["Search society", "Enter code", "Your details", "Submit"]}
+        total={3}
+        labels={["Enter code", "Select home", "Confirm"]}
       />
 
-      {step === "search" && (
+      {step === "code" && (
         <section className="space-y-4">
           <header>
-            <h1 className="text-2xl font-semibold tracking-tight">{tu("op.find_your_society")}</h1>
-            <p className="mt-1 text-sm text-muted-foreground">{tu("op.search_by_society_name_or")}</p>
-          </header>
-          <div className="relative">
-            <Search className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-            <Input
-              autoFocus
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={tu("op.e_g_sunrise_heights")}
-              className="h-12 rounded-2xl pl-10 text-base"
-            />
-          </div>
-          {searching && (
-            <div className="text-center text-muted-foreground text-sm">
-              <Loader2 className="h-4 w-4 inline animate-spin mr-1" /> {tu("op.searching")}
-            </div>
-          )}
-          <ul className="space-y-2">
-            {results.map((s) => (
-              <li key={s.id}>
-                <button
-                  onClick={() => {
-                    setSociety(s);
-                    setStep("code");
-                  }}
-                  className="w-full text-left rounded-2xl border border-border bg-card p-4 flex items-start gap-3 active:scale-[0.99] transition-transform"
-                >
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary overflow-hidden">
-                    {s.logo_url ? (
-                      <img src={s.logo_url} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      <Building2 className="h-5 w-5" />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold truncate">{s.name}</span>
-                    <span className="block text-xs text-muted-foreground truncate">
-                      {[s.city, s.state].filter(Boolean).join(", ") || tu("op.location_not_set")}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            ))}
-            {!searching && q.length >= 2 && results.length === 0 && (
-              <li className="text-center text-sm text-muted-foreground py-6">{tu("op.no_societies_match")}{q}"</li>
-            )}
-          </ul>
-          <p className="text-xs text-center text-muted-foreground pt-2">
-            {tu("op.can_t_find_yours")}{" "}
-            <Link to="/onboarding/create" className="text-primary font-medium">
-              {tu("op.create_a_society")}
-            </Link>
-          </p>
-        </section>
-      )}
-
-      {step === "code" && society && (
-        <section className="space-y-4">
-          <header>
-            <p className="text-xs text-muted-foreground">{society.name}</p>
             <h1 className="text-2xl font-semibold tracking-tight">{tu("op.enter_society_code")}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {tu("op.ask_your_society_admin_for")}
+              Enter the Society Code shared by your Society Admin.
             </p>
           </header>
           <Card className="rounded-2xl">
@@ -253,9 +230,9 @@ function JoinFlow() {
               />
             </CardContent>
           </Card>
-          <Button onClick={verifyCode} disabled={codeBusy || code.length < 4} className="w-full h-12 rounded-2xl">
+          <Button onClick={verifyCode} disabled={codeBusy || code.length < 4} className="w-full min-h-12 rounded-2xl">
             {codeBusy && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-            {tu("op.continue")}
+            SEARCH
           </Button>
         </section>
       )}
@@ -278,65 +255,6 @@ function JoinFlow() {
                   placeholder={tu("op.priya_sharma")}
                 />
               </div>
-              {hasUnits ? (
-                <>
-                  {usesBlocks && (
-                    <div className="space-y-2">
-                      <Label>{tu("op.select_block")}</Label>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2" role="radiogroup" aria-label={tu("mnt.block")}>
-                        {structure!.blocks.map((b) => (
-                          <button
-                            key={b.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={blockId === b.id}
-                            onClick={() => { setBlockId(b.id); setUnitId(null); }}
-                            className={cn(
-                              "min-h-11 rounded-2xl border px-3 text-sm font-medium truncate transition-colors",
-                              blockId === b.id ? "border-primary bg-primary/5 text-primary" : "border-border",
-                            )}
-                          >
-                            {b.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                  {(!usesBlocks || blockId) && (
-                    <div className="space-y-2">
-                      <Label>{tu("op.select_house")}</Label>
-                      {visibleUnits.length === 0 ? (
-                        <p className="text-sm text-muted-foreground">{tu("op.no_houses_are_set_up")}</p>
-                      ) : (
-                        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-1" role="radiogroup" aria-label={tu("gd.houseLabel")}>
-                          {visibleUnits.map((u) => (
-                            <button
-                              key={u.id}
-                              type="button"
-                              role="radio"
-                              aria-checked={unitId === u.id}
-                              onClick={() => setUnitId(u.id)}
-                              className={cn(
-                                "min-h-11 rounded-xl border px-2 text-sm font-medium truncate transition-colors",
-                                unitId === u.id ? "border-primary bg-primary/5 text-primary" : "border-border",
-                              )}
-                            >
-                              {u.label}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div role="status" className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-3 text-sm">
-                  <p className="font-medium">{tu("op.society_setup_isn_t_finished")}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {tu("op.your_society_hasn_t_added")}
-                  </p>
-                </div>
-              )}
               <div className="space-y-2">
                 <Label>{tu("op.owner_or_tenant")}</Label>
                 <div className="grid grid-cols-2 gap-2">
@@ -346,22 +264,70 @@ function JoinFlow() {
                       { v: "tenant", label: "Tenant", Icon: User },
                     ] as const
                   ).map(({ v, label, Icon }) => (
-                    <button
+                    <Button
                       key={v}
                       type="button"
-                      onClick={() => setRole(v)}
-                      className={cn(
-                        "rounded-2xl border p-3 flex items-center gap-2 text-sm font-medium transition-colors",
-                        role === v ? "border-primary bg-primary/5 text-primary" : "border-border",
-                      )}
+                      variant={role === v ? "secondary" : "outline"}
+                      disabled={structureBusy}
+                      onClick={() => void selectRelationship(v)}
+                      className="min-h-11 justify-start"
                     >
-                      <Icon className="h-4 w-4" /> {label}
-                      {role === v && <CheckCircle2 className="h-4 w-4 ml-auto text-primary" />}
-                    </button>
+                      <Icon className="mr-2 h-4 w-4" /> {label}
+                      {role === v && <CheckCircle2 className="ml-auto h-4 w-4 text-primary" />}
+                    </Button>
                   ))}
                 </div>
               </div>
+              {structureBusy && <p role="status" className="text-sm text-muted-foreground"><Loader2 className="mr-1 inline h-4 w-4 animate-spin" />Loading available homes…</p>}
+              {structureError && <p role="alert" className="text-sm text-destructive">{structureError}</p>}
+              {!role && <p className="text-sm text-muted-foreground">Choose owner or tenant to see available homes.</p>}
+              {role && structure && !structureBusy && hasUnits && (
+                <>
+                  {usesBlocks && (
+                    <div className="space-y-2">
+                      <Label>{tu("op.select_block")}</Label>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label={tu("mnt.block")}>
+                        {blocks.map((block) => (
+                          <Button
+                            key={block.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={blockId === block.id}
+                            variant={blockId === block.id ? "secondary" : "outline"}
+                            onClick={() => { setBlockId(block.id); setUnitId(null); }}
+                            className="min-h-11 min-w-0 justify-center truncate px-3"
+                          >{block.name}</Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {(!usesBlocks || blockId) && (
+                    <div className="space-y-2">
+                      <Label>{tu("op.select_house")}</Label>
+                      <div className="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4" role="radiogroup" aria-label={tu("gd.houseLabel")}>
+                        {visibleUnits.map((unit) => (
+                          <Button
+                            key={unit.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={unitId === unit.id}
+                            variant={unitId === unit.id ? "secondary" : "outline"}
+                            onClick={() => setUnitId(unit.id)}
+                            className="min-h-11 min-w-0 truncate px-2 text-sm"
+                          >{unit.label}</Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+              {role && structure && !structureBusy && !hasUnits && (
+                <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
+                  No available homes for this relationship. Ask your Society Admin for help.
+                </div>
+              )}
               <div className="rounded-2xl bg-secondary/50 p-3 text-sm">
+                {verifiedPhoneQuery.isError && <p role="alert" className="mb-2 text-xs text-destructive">Your verified phone could not be loaded.</p>}
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">{tu("op.verified_mobile")}</span>
                   <span className="font-medium">{verifiedPhone || "—"}</span>

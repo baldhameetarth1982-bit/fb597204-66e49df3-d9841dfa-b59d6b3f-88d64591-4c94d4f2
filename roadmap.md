@@ -93,10 +93,10 @@ Stage 3C/3D runtime verification paused by owner.
 - [ ] Signed-in checks of Google/email/OTP sign-in, session restore, role routing and private-data access — blocked: Lovable Cloud paused
 
 ## Current request — Phase 1 entry and marketplace
-- [ ] Strengthen account-completion protection and onboarding Home/profile navigation.
-- [ ] Make society joining code-first and restore pending/rejected request status without replacing a pending request.
-- [ ] Add a separate Super Admin-managed product catalog and persistent cart; no checkout.
+- [x] Strengthen account-completion protection and onboarding Home/profile navigation; completion lookup failures now block protected entry and offer retry.
+- [x] Make society joining code-first and restore pending/rejected request status without replacing a pending request; available homes reflect the selected owner/tenant relationship.
+- [x] Add a separate Super Admin-managed product catalog and persistent cart; no checkout. Product-photo writes verify Super Admin access before privileged storage work.
 - [ ] Add Super Admin join-request review after the approval-stage choice is answered.
-- [ ] Preserve the current Pro trial unless the plan-selection choice is answered differently.
-- [ ] Verify responsive Phase 1 screens and run focused auth, join, and catalog security checks.
-- [ ] Reported `src/App.tsx` TypeScript error — blocked because that file is not present in this checkout.
+- [x] Preserve the current 30-day Pro trial; no plan-selection behavior was changed.
+- [ ] Responsive sign-in check passed at 360, 390, 430 and 1280 px; focused tests passed. Signed-in end-to-end and disposable-database authorization tests remain blocked because no demo session or isolated local database is available.
+- [x] Confirmed the reported `src/App.tsx` error path is absent from this TanStack Start checkout; no matching source file can be changed here.

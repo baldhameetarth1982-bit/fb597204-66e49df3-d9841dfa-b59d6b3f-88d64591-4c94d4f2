@@ -10481,6 +10481,130 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          product_id: string
+          quantity: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          product_id: string
+          quantity: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_id?: string
+          quantity?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_categories: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          icon_key: string
+          id: string
+          is_active: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          icon_key?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          icon_key?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          sort_order?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      shop_products: {
+        Row: {
+          category_id: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_path: string | null
+          is_available: boolean
+          name: string
+          price_paise: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category_id: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          is_available?: boolean
+          name: string
+          price_paise: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          category_id?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_path?: string | null
+          is_available?: boolean
+          name?: string
+          price_paise?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_products_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "shop_categories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       smart_qr_codes: {
         Row: {
           accepts_cash: boolean
@@ -14757,6 +14881,32 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_shop_category_save: {
+        Args: {
+          _icon_key: string
+          _id: string
+          _is_active: boolean
+          _name: string
+          _sort_order: number
+        }
+        Returns: string
+      }
+      admin_shop_product_save: {
+        Args: {
+          _category_id: string
+          _description: string
+          _id: string
+          _image_path: string
+          _is_available: boolean
+          _name: string
+          _price_paise: number
+        }
+        Returns: string
+      }
+      admin_shop_product_set_image: {
+        Args: { _id: string; _image_path: string }
+        Returns: undefined
+      }
       admin_society_diagnose: { Args: { _society_id: string }; Returns: Json }
       admin_society_health_list: {
         Args: Record<PropertyKey, never>
@@ -15914,6 +16064,10 @@ export type Database = {
       get_handover_summary: { Args: { _society_id: string }; Returns: Json }
       get_join_structure: {
         Args: { _code: string; _society_id: string }
+        Returns: Json
+      }
+      get_join_structure_for_relationship: {
+        Args: { _code: string; _owner_or_tenant: string; _society_id: string }
         Returns: Json
       }
       get_needs_attention: {
@@ -17163,6 +17317,22 @@ export type Database = {
           relationship: string
         }[]
       }
+      my_join_request_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          block_name: string
+          created_at: string
+          flat_label: string
+          flat_number: string
+          id: string
+          reason: string
+          relationship: string
+          server_now: string
+          society_id: string
+          society_name: string
+          status: string
+        }[]
+      }
       my_lease_document_path: { Args: { _id: string }; Returns: string }
       my_role_access: { Args: Record<PropertyKey, never>; Returns: Json }
       next_no_dues_cert_number_internal: {
@@ -17734,6 +17904,44 @@ export type Database = {
       set_society_unit_active: {
         Args: { _active: boolean; _unit_id: string }
         Returns: Json
+      }
+      shop_cart_add: {
+        Args: { _product_id: string; _quantity?: number }
+        Returns: number
+      }
+      shop_cart_remove: { Args: { _cart_item_id: string }; Returns: undefined }
+      shop_cart_set_quantity: {
+        Args: { _cart_item_id: string; _quantity: number }
+        Returns: undefined
+      }
+      shop_cart_snapshot: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cart_item_id: string
+          category_icon_key: string
+          category_name: string
+          description: string
+          image_path: string
+          is_available: boolean
+          line_total_paise: string
+          price_paise: string
+          product_id: string
+          product_name: string
+          quantity: number
+        }[]
+      }
+      shop_products_list: {
+        Args: { _category_id?: string }
+        Returns: {
+          category_id: string
+          created_at: string
+          description: string
+          id: string
+          image_path: string
+          is_available: boolean
+          name: string
+          price_paise: string
+        }[]
       }
       smart_qr_create: {
         Args: {

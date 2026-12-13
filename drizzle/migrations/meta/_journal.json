@@ -1765,6 +1765,55 @@
       "when": 1791881741107,
       "tag": "0251_guard_join_requests_and_shift_hours",
       "breakpoints": true
+    },
+    {
+      "idx": 252,
+      "version": "7",
+      "when": 1797182626764,
+      "tag": "0252_create_society_shop_catalog_cart",
+      "breakpoints": true
+    },
+    {
+      "idx": 253,
+      "version": "7",
+      "when": 1797182658880,
+      "tag": "0253_index_shop_cart_product",
+      "breakpoints": true
+    },
+    {
+      "idx": 254,
+      "version": "7",
+      "when": 1797182751284,
+      "tag": "0254_persist_join_request_status_without_replacement",
+      "breakpoints": true
+    },
+    {
+      "idx": 255,
+      "version": "7",
+      "when": 1797182807544,
+      "tag": "0255_limit_shop_image_upload_to_verified_server_path",
+      "breakpoints": true
+    },
+    {
+      "idx": 256,
+      "version": "7",
+      "when": 1797182835540,
+      "tag": "0256_allow_empty_shop_image_reference",
+      "breakpoints": true
+    },
+    {
+      "idx": 257,
+      "version": "7",
+      "when": 1797183358550,
+      "tag": "0257_filter_join_homes_by_selected_relationship",
+      "breakpoints": true
+    },
+    {
+      "idx": 258,
+      "version": "7",
+      "when": 1797183730359,
+      "tag": "0258_revoke_shop_default_table_writes",
+      "breakpoints": true
     }
   ]
 }

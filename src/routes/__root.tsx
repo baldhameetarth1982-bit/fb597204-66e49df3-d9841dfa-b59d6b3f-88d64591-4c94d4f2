@@ -59,6 +59,7 @@ import { ResidentBottomNav } from "@/components/nav/ResidentBottomNav";
 import { SocietyAdminBottomNav } from "@/components/nav/SocietyAdminBottomNav";
 import { GuardBottomNav } from "@/components/nav/GuardBottomNav";
 import { SuperAdminBottomNav } from "@/components/nav/SuperAdminBottomNav";
+import { OnboardingBottomNav } from "@/components/onboarding/OnboardingBottomNav";
 
 import { Toaster } from "@/components/ui/sonner";
 import { OfflineBanner } from "@/components/system/OfflineBanner";
@@ -401,15 +402,16 @@ function ProtectedShell({ pathname }: { pathname: string }) {
     );
   }
 
-  // Onboarding shell: no bottom nav.
+  // Onboarding uses a focused Marketplace/Profile bottom navigation.
   if (isOnboarding) {
     return (
       <div className="min-h-[100dvh] w-full bg-muted/40">
         <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[480px] flex-col bg-background shadow-xl md:shadow-none">
           <AppHeader withSidebarTrigger={false} />
-          <main className="flex-1">
+          <main className="flex-1 pb-[calc(72px+env(safe-area-inset-bottom))]">
             <TransitionedOutlet />
           </main>
+          <OnboardingBottomNav />
         </div>
       </div>
     );

@@ -47,14 +47,49 @@ export async function searchSocietiesPublic(q: string) {
   }>;
 }
 
+export type JoinRequestStatus = {
+  id: string;
+  society_id: string;
+  society_name: string | null;
+  status: "pending" | "approved" | "rejected" | "cancelled";
+  reason: string | null;
+  created_at: string;
+  server_now: string;
+  block_name: string | null;
+  flat_number: string | null;
+  flat_label: string;
+  relationship: string;
+};
+
+export const joinRequestQueryKey = (userId: string | undefined) => ["my-join-request", userId] as const;
+
+export async function getMyJoinRequestStatus(): Promise<JoinRequestStatus | null> {
+  const { data, error } = await supabase.rpc("my_join_request_status");
+  if (error) throw new Error("Could not load your request status.");
+  const row = data?.[0];
+  if (!row) return null;
+  return {
+    ...row,
+    status: row.status as JoinRequestStatus["status"],
+    society_name: row.society_name ?? null,
+    reason: row.reason ?? null,
+    block_name: row.block_name ?? null,
+    flat_number: row.flat_number ?? null,
+  };
+}
+
 export interface JoinStructure {
   mode: "structured" | "serial" | null;
   blocks: Array<{ id: string; name: string }>;
   units: Array<{ id: string; label: string; floor: number | null; block_id: string | null }>;
 }
 
-export async function getJoinStructure(societyId: string, code: string): Promise<JoinStructure> {
-  const { data, error } = await (supabase as any).rpc("get_join_structure", { _society_id: societyId, _code: code });
+export async function getJoinStructure(societyId: string, code: string, ownerOrTenant: "owner" | "tenant"): Promise<JoinStructure> {
+  const { data, error } = await (supabase as any).rpc("get_join_structure_for_relationship", {
+    _society_id: societyId,
+    _code: code,
+    _owner_or_tenant: ownerOrTenant,
+  });
   if (error) throw new Error("Could not load houses. Please try again.");
   if (!data?.ok) throw new Error("That code doesn't match this society");
   return { mode: data.mode ?? null, blocks: data.blocks ?? [], units: data.units ?? [] };

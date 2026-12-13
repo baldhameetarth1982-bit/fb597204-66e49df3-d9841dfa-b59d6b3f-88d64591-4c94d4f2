@@ -7,6 +7,7 @@ import {
   TrendingUp, Heart, FileText, Palette, Bell, HardDriveDownload, UserCog,
   QrCode,
   TicketPercent,
+  ShoppingBag,
 } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent,
@@ -45,6 +46,7 @@ const groups: { label: string; items: Item[] }[] = [
   { label: "ln.adm.content", items: [
     { title: "nav.ads", url: "/admin/ads", icon: Megaphone },
     { title: "nav.marketplace", url: "/admin/marketplace", icon: Megaphone },
+    { title: "Product catalog", url: "/admin/catalog", icon: ShoppingBag },
     { title: "nav.branding", url: "/admin/branding", icon: Palette },
     { title: "nav.messaging", url: "/admin/messaging", icon: Megaphone },
     { title: "ln.ann.nav", url: "/admin/announcements", icon: Bell },

@@ -18,34 +18,51 @@ import { tu } from "@/lib/i18n";
 export function AccountCompletionGate({ children }: { children: ReactNode }) {
   const { user, primaryRole, isLoading } = useAuth();
   const qc = useQueryClient();
-  const skip = !user || primaryRole === ROLES.SUPER_ADMIN;
-  const key = ["account-completion", user?.id];
+  const userId = user?.id;
+  const skip = !userId || primaryRole === ROLES.SUPER_ADMIN;
+  const key = ["account-completion", userId];
   const q = useQuery({
     queryKey: key,
     enabled: !skip,
     staleTime: 5 * 60_000,
     queryFn: async () => {
+      if (!userId) throw new Error("not_authenticated");
       const [pv, pr] = await Promise.all([
-        (supabase as any).from("phone_verifications").select("phone").eq("user_id", user!.id).maybeSingle(),
-        (supabase as any).from("profiles").select("birth_year").eq("id", user!.id).maybeSingle(),
+        supabase.from("phone_verifications").select("phone").eq("user_id", userId).maybeSingle(),
+        supabase.from("profiles").select("birth_year").eq("id", userId).maybeSingle(),
       ]);
       if (pv.error || pr.error) throw new Error("load_failed");
-      return { phone: Boolean(pv.data?.phone), birthYear: (pr.data?.birth_year as number | null) ?? null };
+      return { phone: Boolean(pv.data?.phone), birthYear: pr.data?.birth_year ?? null };
     },
   });
 
-  if (isLoading || skip) return <>{children}</>;
-  // On a load failure, don't lock people out of the app; the database still enforces the rule.
-  if (q.isError) return <>{children}</>;
-  if (q.isLoading || !q.data) {
+  if (isLoading || skip || !userId) return <>{children}</>;
+  if (q.data?.phone && q.data.birthYear !== null) return <>{children}</>;
+  if (q.isLoading && !q.data) {
     return (
       <div className="min-h-[60vh] grid place-items-center text-muted-foreground">
         <Loader2 className="h-6 w-6 animate-spin" aria-label={tu("ln.acc.loading")} />
       </div>
     );
   }
-  if (q.data.phone && q.data.birthYear) return <>{children}</>;
-
+  if (q.isError) {
+    return (
+      <div className="min-h-dvh grid place-items-center bg-background p-4">
+        <div className="w-full max-w-md space-y-4 rounded-lg border bg-card p-6 text-center">
+          <h1 className="text-lg font-semibold">{tu("shell.error.title")}</h1>
+          <p role="alert" className="text-sm text-muted-foreground">{tu("shell.error.body")}</p>
+          <Button className="min-h-11 w-full" onClick={() => void q.refetch()}>{tu("common.retry")}</Button>
+        </div>
+      </div>
+    );
+  }
+  if (!q.data) {
+    return (
+      <div className="min-h-[60vh] grid place-items-center text-muted-foreground">
+        <Loader2 className="h-6 w-6 animate-spin" aria-label={tu("ln.acc.loading")} />
+      </div>
+    );
+  }
   const done = () => void qc.invalidateQueries({ queryKey: key });
   return (
     <div className="min-h-dvh grid place-items-center bg-secondary/40 p-4">
@@ -65,7 +82,7 @@ export function AccountCompletionGate({ children }: { children: ReactNode }) {
           </p>
         </div>
         {q.data.phone ? (
-          <BirthYearForm userId={user!.id} onSaved={done} />
+          <BirthYearForm userId={userId} onSaved={done} />
         ) : (
           <ReverseOtpSignIn linkToCurrentUser onSignedIn={() => { toast.success(tu("op.phone_verified")); done(); }} />
         )}

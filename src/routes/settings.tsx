@@ -43,7 +43,15 @@ const DEFAULT_PREFERENCES = {
 };
 
 export const Route = createFileRoute("/settings")({
-  head: () => ({ meta: [{ title: "Settings — SociyoHub" }] }),
+  head: () => ({ meta: [
+    { title: "Profile & Settings — SociyoHub" },
+    { name: "description", content: "Manage your SociyoHub personal information, preferences and account security." },
+    { property: "og:title", content: "Profile & Settings — SociyoHub" },
+    { property: "og:description", content: "Manage your SociyoHub personal information, preferences and account security." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex, nofollow" },
+  ] }),
   component: SettingsPage,
 });
 
